@@ -1,4 +1,6 @@
 #include "camera.h"
+#include "gt/banking.h"
+#include "gen/bank_nums.h"
 
 #define CAMERA_MOVE_TIME 8
 
@@ -17,10 +19,9 @@ static unsigned char camera_remainder_x, camera_remainder_y;
 static unsigned char camera_error_x, camera_error_y;
 static signed char camera_direction_x, camera_direction_y;
 
-
-
+#pragma code-name (push, "PROG0")
 // idk how any of this is working with these casts but i dont want to touch it
-void move_camera(int dX, int dY){
+void private_move_camera(int dX, int dY){
     int nextX = (int) camera_x + dX;
     int nextY = (int) camera_y + dY;
 
@@ -60,6 +61,15 @@ void move_camera(int dX, int dY){
     move_duration = CAMERA_MOVE_TIME;
     move_elapsed = 0;
 }
+#pragma code-name (pop)
+
+void move_camera(int dX, int dY){
+    push_rom_bank();
+    change_rom_bank(BANK_PROG0);
+    private_move_camera(dX, dY);
+    pop_rom_bank();
+}
+
 
 void update_camera(){
     if (!camera_is_moving) {

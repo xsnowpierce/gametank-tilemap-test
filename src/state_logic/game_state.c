@@ -1,10 +1,13 @@
 #include "game_state.h"
 
+
+
 #include "cursor_movement.h"
 #include "unit_summary_menu.h"
 #include "choosing_movement_path.h"
 #include "unit_moving_to_tile.h"
 #include "unit_order_menu.h"
+#include "unit_order_menu_item_menu.h"
 
 #include "../gen/assets/ui.h"
 #include "../map/map_drawing.h"
@@ -67,6 +70,9 @@ void initialize_game_state(enum GAME_STATE targetState){
         case UNIT_ORDER_MENU:
             initialize_state_unit_order_menu();
             break;
+        case UNIT_ORDER_MENU_ITEM_MENU:
+            initialize_state_item_menu();
+            break;
     }
 }
 
@@ -88,6 +94,9 @@ void update_game_state(enum GAME_STATE targetState){
             break;
         case UNIT_ORDER_MENU:
             update_state_unit_order_menu();
+            break;
+        case UNIT_ORDER_MENU_ITEM_MENU:
+            update_state_item_menu();
             break;
     }
 }
@@ -111,6 +120,9 @@ void draw_game_state(enum GAME_STATE targetState){
         case UNIT_ORDER_MENU:
             draw_state_unit_order_menu();
             break;
+        case UNIT_ORDER_MENU_ITEM_MENU:
+            draw_state_item_menu();
+            break;
     }
 }
 
@@ -131,6 +143,9 @@ void queue_draw_game_state(enum GAME_STATE targetState){
         case UNIT_ORDER_MENU:
             queue_draw_state_unit_order_menu();
             break;
+        case UNIT_ORDER_MENU_ITEM_MENU:
+            queue_draw_state_item_menu();
+            break;
     }
 }
 
@@ -146,3 +161,4 @@ void revert_cursor_position_to_starting_position(){
     cursor_tile_position_x = starting_cursor_position.x;
     cursor_tile_position_y = starting_cursor_position.y;
 }
+

@@ -23,7 +23,7 @@
 
 void cancel_order_menu();
 void preload_menu_into_vram();
-void draw_unit();
+static void draw_unit();
 void draw_order_ui();
 void player_moved_menu_cursor();
 void player_selected_menu_item();
@@ -129,7 +129,7 @@ void preload_menu_into_vram(){
     bittext_write_str(units_item->itemName);
 }
 
-void draw_unit(){
+static void draw_unit(){
     vector_u8b draw_position;
 
     draw_position.x = temporary_unit_tile_position.x << 3;
@@ -184,6 +184,7 @@ void player_moved_menu_cursor(){
         }
     }
 }
+
 #pragma code-name (pop)
 
 void unit_finish_turn(){
@@ -204,6 +205,7 @@ void player_selected_menu_item(){
         case 0:
             break;
         case 1:
+            change_game_state(UNIT_ORDER_MENU_ITEM_MENU);
             break;
         case 2:
             unit_finish_turn();
@@ -212,6 +214,3 @@ void player_selected_menu_item(){
             break;
     }
 }
-
-
-
