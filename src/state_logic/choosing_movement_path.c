@@ -81,9 +81,11 @@ static void clicked_with_unit(){
     cursor_position.y = cursor_tile_position_y;
 
     unit_on_tile = is_unit_on_tile(cursor_position, unit_array);
-
-    if(unit_on_tile > 0){
-        return;
+    
+    if(unit_on_tile > 0 
+        && (cursor_tile_position_x != currentSelectedUnit->tile_position.x 
+            && cursor_tile_position_y != currentSelectedUnit->tile_position.y)){
+                return;
     }else{
         change_game_state(UNIT_MOVING_TO_TILE);
     }

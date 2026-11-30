@@ -90,7 +90,8 @@ void private_init(){
 
     calculate_unit_path_to_tile(currentSelectedUnit, clicked_position);
 
-    if (target_movement_path_length == 0) {
+    if (target_movement_path_length <= 0 ||
+        clicked_position.x == currentSelectedUnit->tile_position.x && clicked_position.y == currentSelectedUnit->tile_position.y) {
         progress_to_unit_order_menu();
         return;
     }
