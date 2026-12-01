@@ -4,6 +4,8 @@
 #include "gt/gfx/sprites.h"
 #include "gt/input.h"
 
+#include "ui_defs.h"
+
 #include "gt/audio/music.h"
 #include "gt/audio/audio_coprocessor.h"
 
@@ -16,6 +18,7 @@ void start_game(){
     init_music();
     init_graphics();
     
+    clear_spritebank(TEXT_BANK);
     playerSpriteSlot = allocate_sprite(&ASSET__player__player_bmp_load_list);
 
     // hard coding the bank position so no weird stuff happens
