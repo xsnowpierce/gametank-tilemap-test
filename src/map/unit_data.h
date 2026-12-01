@@ -26,7 +26,7 @@ const Unit game_unit_array[MAP_COUNT][MAX_UNIT_COUNT] = {
         0, 
         {1, 1}
     },
-    {MAGE, "CRAS", {1,1,1, 4}, { ITEM_ID_IRON_SWORD }, 0, 0, {2, 2}},
+    {MAGE, "CRAS", {1,1,1, 4}, { ITEM_ID_IRON_SWORD,ITEM_ID_IRON_SWORD,ITEM_ID_IRON_SWORD,ITEM_ID_IRON_SWORD,ITEM_ID_IRON_SWORD,ITEM_ID_IRON_SWORD,ITEM_ID_IRON_SWORD,ITEM_ID_IRON_SWORD }, 0, 0, {2, 2}},
     {MAGE, "CRAS", {1,1,1, 4}, { ITEM_ID_IRON_SWORD }, 0, 0, {3, 3}},
     {MAGE, "CRAS", {1,1,1, 4}, { ITEM_ID_IRON_SWORD }, 0, 0, {4, 4}},
     {MAGE, "CRAS", {1,1,1, 4}, { ITEM_ID_IRON_SWORD }, 0, 0, {5, 5}},

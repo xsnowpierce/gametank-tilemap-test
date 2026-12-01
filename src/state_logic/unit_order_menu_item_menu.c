@@ -22,13 +22,15 @@
 #pragma code-name (push, "PROG1")
 
 typedef enum {
-    ROOT_MENU, ITEM_OPTIONS 
+    ROOT_MENU, ITEM_OPTIONS_EQUIP, ITEM_OPTIONS_USABLE
 } SELECTION_SPOT;
 
 static signed char menu_cursor_selecting_index = 0;
+static signed char banked_cursor_selecting_index;
 
 #define SPRITE_ANIMATION_FRAMES 15
 static unsigned char current_sprite_index = 0;
+
 
 static SELECTION_SPOT current_selection_spot;
 
@@ -40,7 +42,7 @@ static void load_inventory_menu_into_vram(){
         direct_prepare_sprite_ram_array_mode(TEXT_BANK);
         bittext_set_x(64);
         bittext_set_y(0 + (i << 3));
-        bittext_write_str("        ");
+        bittext_write_str("        "); // clear the space to remove latent text
         bittext_set_x(64);
         bittext_write_str(units_item->itemName);
     }
@@ -67,19 +69,46 @@ static void draw_unit(){
 
 #define FIRST_POSITION_Y UI_OFFSET_Y + 3
 
-#define MENU_CURSOR_X_POSITION 30
-#define MENU_CURSOR_Y_STARTING_POSITION FIRST_POSITION_Y - 1
+#define MENU_CURSOR_X_POSITION 31
+#define ROOT_MENU_CURSOR_Y_STARTING_POSITION    FIRST_POSITION_Y - 1
+
+#define UI_ITEM_USE_MENU_Y_POSITION     UI_OFFSET_Y + 63
+#define UI_ITEM_USE_MENU_FIRST_ITEM_Y   UI_ITEM_USE_MENU_Y_POSITION + 3
+
+#define ITEM_USE_MENU_FIRST_Y_POSITION      UI_OFFSET_Y + 3 + 63
 
 static void private_queue_draw_to_screen(){
     queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y, 40, 62, 88, 66, uiSpriteSlot); // background
     queue_draw_sprite(UI_OFFSET_X + 3, UI_OFFSET_Y + 3, 32, 56, 64, 0, TEXT_BANK); // text items
 
-    // player menu cursor
-    if(current_sprite_index == 0){
-        queue_draw_sprite(MENU_CURSOR_X_POSITION, MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, 40, 0, uiSpriteSlot);
-    }else{
-        queue_draw_sprite(MENU_CURSOR_X_POSITION, MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, 48, 0, uiSpriteSlot);
+    if(current_selection_spot == ROOT_MENU){
+        // player menu cursor for root menu
+        if(current_sprite_index == 0){
+            queue_draw_sprite(MENU_CURSOR_X_POSITION, ROOT_MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, 40, 0, uiSpriteSlot);
+        }else{
+            queue_draw_sprite(MENU_CURSOR_X_POSITION, ROOT_MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, 48, 0, uiSpriteSlot);
+        }
     }
+    
+    else{
+        queue_draw_sprite(UI_OFFSET_X, UI_ITEM_USE_MENU_Y_POSITION, 40, 28, 88, 38, uiSpriteSlot); // background
+    
+        if(current_selection_spot == ITEM_OPTIONS_EQUIP){
+            queue_draw_sprite(UI_OFFSET_X + 3, UI_ITEM_USE_MENU_FIRST_ITEM_Y, 19, 6, 0, 122, uiSpriteSlot); // EQUIP text
+        }
+
+        else if(current_selection_spot == ITEM_OPTIONS_USABLE){
+            queue_draw_sprite(UI_OFFSET_X + 3, UI_ITEM_USE_MENU_FIRST_ITEM_Y, 19, 6, 20, 122, uiSpriteSlot); // USE text
+        }
+
+        // player menu cursor for item using
+        if(current_sprite_index == 0){
+            queue_draw_sprite(MENU_CURSOR_X_POSITION, UI_ITEM_USE_MENU_FIRST_ITEM_Y - 1 + (menu_cursor_selecting_index << 3), 8, 8, 40, 0, uiSpriteSlot);
+        }else{
+            queue_draw_sprite(MENU_CURSOR_X_POSITION, UI_ITEM_USE_MENU_FIRST_ITEM_Y - 1 + (menu_cursor_selecting_index << 3), 8, 8, 48, 0, uiSpriteSlot);
+        }
+    }
+    
 }
 
 static void update_menu_cursor_sprite(){
@@ -92,24 +121,54 @@ static void update_menu_cursor_sprite(){
     }
 }
 
-#define MAX_CURSOR_POSITION 6
+#define MAX_CURSOR_POSITION_ROOT_MENU 6
+#define MAX_CURSOR_POSITION_ITEM_USE_MENU 2
 
 static void player_pressed_arrow_key(){
     play_sound_effect(ASSET__sfx__cursor_move_sound_sfx_ID, 0);
 
-    if(player1_new_buttons & INPUT_MASK_UP){
-        --menu_cursor_selecting_index;
-        if(menu_cursor_selecting_index < 0){
-            menu_cursor_selecting_index = MAX_CURSOR_POSITION;
+    if(current_selection_spot == ROOT_MENU){
+        if(player1_new_buttons & INPUT_MASK_UP){
+            --menu_cursor_selecting_index;
+            if(menu_cursor_selecting_index < 0){
+                menu_cursor_selecting_index = MAX_CURSOR_POSITION_ROOT_MENU;
+            }
         }
-    }
 
-    else if(player1_new_buttons & INPUT_MASK_DOWN){
-        ++menu_cursor_selecting_index;
-        if(menu_cursor_selecting_index > MAX_CURSOR_POSITION){
-            menu_cursor_selecting_index = 0;
+        else if(player1_new_buttons & INPUT_MASK_DOWN){
+            ++menu_cursor_selecting_index;
+            if(menu_cursor_selecting_index > MAX_CURSOR_POSITION_ROOT_MENU){
+                menu_cursor_selecting_index = 0;
+            }
         }
     }
+    else if(current_selection_spot == ITEM_OPTIONS_EQUIP || current_selection_spot == ITEM_OPTIONS_USABLE){
+        if(player1_new_buttons & INPUT_MASK_UP){
+            --menu_cursor_selecting_index;
+            if(menu_cursor_selecting_index < 0){
+                menu_cursor_selecting_index = MAX_CURSOR_POSITION_ITEM_USE_MENU;
+            }
+        }
+
+        else if(player1_new_buttons & INPUT_MASK_DOWN){
+            ++menu_cursor_selecting_index;
+            if(menu_cursor_selecting_index > MAX_CURSOR_POSITION_ITEM_USE_MENU){
+                menu_cursor_selecting_index = 0;
+            }
+        }
+    }
+    
+}
+
+static void player_dropped_selected_item(){
+
+    // TODO add some text box of some kind here rather than just doing it immediately
+
+    currentSelectedUnit->inventory.slots[banked_cursor_selecting_index] = ITEM_ID_EMPTY;
+    menu_cursor_selecting_index = banked_cursor_selecting_index;
+    banked_cursor_selecting_index = 0;
+    current_selection_spot = ROOT_MENU;
+    load_inventory_menu_into_vram(); // do a reload since item list has changed
 }
 
 static void try_press_on_item(){
@@ -121,9 +180,30 @@ static void try_press_on_item(){
             return;
         
         case ITEM_WEAPON:
+            banked_cursor_selecting_index = menu_cursor_selecting_index;
+            menu_cursor_selecting_index = 0;
+            current_selection_spot = ITEM_OPTIONS_EQUIP;
             break;
         
         case ITEM_POTION:
+            banked_cursor_selecting_index = menu_cursor_selecting_index;
+            menu_cursor_selecting_index = 0;
+            current_selection_spot = ITEM_OPTIONS_USABLE;
+            break;
+    }
+}
+
+static void item_use_menu_accept_pressed(){
+    switch(menu_cursor_selecting_index){
+        case 0:
+            // either item equipped or used
+            break;
+        case 1:
+            // item giving to another 
+            break;
+        case 2:
+            // item dropped
+            player_dropped_selected_item();
             break;
     }
 }
@@ -133,7 +213,9 @@ static void player_pressed_accept_button(){
         case ROOT_MENU:
             try_press_on_item();
             break;
-        case ITEM_OPTIONS:
+        case ITEM_OPTIONS_EQUIP:
+        case ITEM_OPTIONS_USABLE:
+            item_use_menu_accept_pressed();
             break;
     }
 }
@@ -143,9 +225,14 @@ static void player_pressed_cancel(){
         case ROOT_MENU:
             change_game_state(UNIT_ORDER_MENU);
             return;
-        case ITEM_OPTIONS:
+        case ITEM_OPTIONS_EQUIP:
+        case ITEM_OPTIONS_USABLE:
+            menu_cursor_selecting_index = banked_cursor_selecting_index;
+            banked_cursor_selecting_index = 0;
             current_selection_spot = ROOT_MENU;
             break;
+        // case ITEM_OPTIONS_USABLE:
+        //     break;
     }
 }
 

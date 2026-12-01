@@ -120,11 +120,8 @@ void preload_menu_into_vram(){
     const Item *units_item = &ITEM_DATABASE[currentSelectedUnit->inventory.slots[currentSelectedUnit->equipped_inventory_slot]];
     direct_prepare_sprite_ram_array_mode(TEXT_BANK);
     bittext_set_x(0);
-    bittext_set_y(112);
-    bittext_write_str("ATTACK ITEM WAIT");
-    bittext_set_x(0);
     bittext_set_y(120);
-    bittext_write_str("            ");
+    bittext_write_str("        ");
     bittext_set_x(0);
     bittext_write_str(units_item->itemName);
 }
@@ -151,9 +148,9 @@ static void draw_unit(){
 
 void draw_order_ui(){
     queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y, 40, 28, 0, 37, uiSpriteSlot); // background
-    queue_draw_sprite(UI_OFFSET_X + 3, FIRST_POSITION_Y, 23, 7, 0, 112, TEXT_BANK); // attack
-    queue_draw_sprite(UI_OFFSET_X + 3, SECOND_POSITION_Y, 16, 7, 28, 112, TEXT_BANK); // item
-    queue_draw_sprite(UI_OFFSET_X + 3, THIRD_POSITION_Y, 16, 7, 48, 112, TEXT_BANK); // wait
+    queue_draw_sprite(UI_OFFSET_X + 3, FIRST_POSITION_Y, 23, 6, 0, 115, uiSpriteSlot); // attack
+    //queue_draw_sprite(UI_OFFSET_X + 3, SECOND_POSITION_Y, 16, 6, 24, 115, uiSpriteSlot); // item
+    //queue_draw_sprite(UI_OFFSET_X + 3, THIRD_POSITION_Y, 16, 6, 40, 115, uiSpriteSlot); // wait
 
     queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y + 30, 40, 17, 0, 65, uiSpriteSlot) // equipped item background
     queue_draw_sprite(UI_OFFSET_X + 3, UI_OFFSET_Y + 32, 34, 7, 0, 120, TEXT_BANK); // equipped item name

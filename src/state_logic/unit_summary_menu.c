@@ -125,11 +125,11 @@ void print_unit_information_into_gram(){
 static void draw_unit_information(){
     // TODO: make it so that if the cursor/unit is blocked by the UI area,
     // render the screen on the right side instead.
-    queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y, 40, 37, 0, 0, uiSpriteSlot);
-    queue_draw_sprite(UI_OFFSET_X + 3, UI_OFFSET_Y + 3, UNIT_NAME_PIXEL_WIDTH, 8, 0, 0, TEXT_BANK);
-    queue_draw_sprite(UI_OFFSET_X + 3, UI_OFFSET_Y + 11, JOB_NAME_PIXEL_WIDTH, 8, 0, 8, TEXT_BANK);
-    queue_draw_sprite(UI_OFFSET_X + 14, UI_OFFSET_Y + 26, HEALTH_PIXEL_WIDTH, 8, 0, 16, TEXT_BANK);
-    queue_draw_sprite(UI_OFFSET_X + 28, UI_OFFSET_Y + 26, HEALTH_PIXEL_WIDTH, 8, HEALTH_PIXEL_WIDTH, 16, TEXT_BANK);
+    queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y, 40, 36, 0, 0, uiSpriteSlot); // background
+    queue_draw_sprite(UI_OFFSET_X + 3, UI_OFFSET_Y + 3, UNIT_NAME_PIXEL_WIDTH, 8, 0, 0, TEXT_BANK); // name 
+    queue_draw_sprite(UI_OFFSET_X + 3, UI_OFFSET_Y + 11, JOB_NAME_PIXEL_WIDTH, 8, 0, 8, TEXT_BANK); // job
+    queue_draw_sprite(UI_OFFSET_X + 15, UI_OFFSET_Y + 27, HEALTH_PIXEL_WIDTH, 8, 0, 16, TEXT_BANK); // hp current
+    queue_draw_sprite(UI_OFFSET_X + 27, UI_OFFSET_Y + 27, HEALTH_PIXEL_WIDTH, 8, HEALTH_PIXEL_WIDTH, 16, TEXT_BANK); // hp max
 }
 
 static void cancel_selecting_unit(){
