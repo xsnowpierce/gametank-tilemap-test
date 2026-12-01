@@ -31,6 +31,7 @@ extern Frame sprite_temp_frame;
 
 void load_spritesheet(const unsigned char* spriteData, char srcBank, char ramBank);
 void clear_spritebank(char bank);
+void clear_spritebank_colour(char bank, unsigned char colour);
 
 void sprite_fetch_frame(SpriteSlot sprite, char frame);
 
