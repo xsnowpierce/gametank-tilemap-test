@@ -147,19 +147,19 @@ static void draw_unit(){
 #define MENU_CURSOR_Y_STARTING_POSITION FIRST_POSITION_Y - 1
 
 void draw_order_ui(){
-    queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y, 40, 28, 0, 37, uiSpriteSlot); // background
-    queue_draw_sprite(UI_OFFSET_X + 3, FIRST_POSITION_Y, 23, 6, 0, 115, uiSpriteSlot); // attack
+    queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y, 40, 28, 48, 0, uiSpriteSlot); // background
+    queue_draw_sprite(UI_OFFSET_X + 3, FIRST_POSITION_Y, 23, 6, 41, 38, uiSpriteSlot); // attack
     //queue_draw_sprite(UI_OFFSET_X + 3, SECOND_POSITION_Y, 16, 6, 24, 115, uiSpriteSlot); // item
     //queue_draw_sprite(UI_OFFSET_X + 3, THIRD_POSITION_Y, 16, 6, 40, 115, uiSpriteSlot); // wait
 
-    queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y + 30, 40, 17, 0, 65, uiSpriteSlot) // equipped item background
+    queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y + 30, 40, 9, 48, 28, uiSpriteSlot) // equipped item background
     queue_draw_sprite(UI_OFFSET_X + 3, UI_OFFSET_Y + 32, 34, 7, 0, 120, TEXT_BANK); // equipped item name
 
     // player menu cursor
     if(current_sprite_index == 0){
-        queue_draw_sprite(MENU_CURSOR_X_POSITION, MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, 40, 0, uiSpriteSlot);
+        queue_draw_sprite(MENU_CURSOR_X_POSITION, MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, 40, 56, uiSpriteSlot);
     }else{
-        queue_draw_sprite(MENU_CURSOR_X_POSITION, MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, 48, 0, uiSpriteSlot);
+        queue_draw_sprite(MENU_CURSOR_X_POSITION, MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, 48, 56, uiSpriteSlot);
     }
 }
 

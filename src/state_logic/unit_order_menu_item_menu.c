@@ -78,34 +78,34 @@ static void draw_unit(){
 #define ITEM_USE_MENU_FIRST_Y_POSITION      UI_OFFSET_Y + 3 + 63
 
 static void private_queue_draw_to_screen(){
-    queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y, 40, 62, 88, 66, uiSpriteSlot); // background
+    queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y, 40, 62, 88, 0, uiSpriteSlot); // background
     queue_draw_sprite(UI_OFFSET_X + 3, UI_OFFSET_Y + 3, 32, 56, 64, 0, TEXT_BANK); // text items
 
     if(current_selection_spot == ROOT_MENU){
         // player menu cursor for root menu
         if(current_sprite_index == 0){
-            queue_draw_sprite(MENU_CURSOR_X_POSITION, ROOT_MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, 40, 0, uiSpriteSlot);
+            queue_draw_sprite(MENU_CURSOR_X_POSITION, ROOT_MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, 40, 56, uiSpriteSlot);
         }else{
-            queue_draw_sprite(MENU_CURSOR_X_POSITION, ROOT_MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, 48, 0, uiSpriteSlot);
+            queue_draw_sprite(MENU_CURSOR_X_POSITION, ROOT_MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, 48, 56, uiSpriteSlot);
         }
     }
     
     else{
-        queue_draw_sprite(UI_OFFSET_X, UI_ITEM_USE_MENU_Y_POSITION, 40, 28, 88, 38, uiSpriteSlot); // background
+        queue_draw_sprite(UI_OFFSET_X, UI_ITEM_USE_MENU_Y_POSITION, 40, 28, 0, 36, uiSpriteSlot); // background
     
         if(current_selection_spot == ITEM_OPTIONS_EQUIP){
-            queue_draw_sprite(UI_OFFSET_X + 3, UI_ITEM_USE_MENU_FIRST_ITEM_Y, 19, 6, 0, 122, uiSpriteSlot); // EQUIP text
+            queue_draw_sprite(UI_OFFSET_X + 3, UI_ITEM_USE_MENU_FIRST_ITEM_Y, 19, 6, 41, 45, uiSpriteSlot); // EQUIP text
         }
 
         else if(current_selection_spot == ITEM_OPTIONS_USABLE){
-            queue_draw_sprite(UI_OFFSET_X + 3, UI_ITEM_USE_MENU_FIRST_ITEM_Y, 19, 6, 20, 122, uiSpriteSlot); // USE text
+            queue_draw_sprite(UI_OFFSET_X + 3, UI_ITEM_USE_MENU_FIRST_ITEM_Y, 19, 6, 61, 45, uiSpriteSlot); // USE text
         }
 
         // player menu cursor for item using
         if(current_sprite_index == 0){
-            queue_draw_sprite(MENU_CURSOR_X_POSITION, UI_ITEM_USE_MENU_FIRST_ITEM_Y - 1 + (menu_cursor_selecting_index << 3), 8, 8, 40, 0, uiSpriteSlot);
+            queue_draw_sprite(MENU_CURSOR_X_POSITION, UI_ITEM_USE_MENU_FIRST_ITEM_Y - 1 + (menu_cursor_selecting_index << 3), 8, 8, 40, 56, uiSpriteSlot);
         }else{
-            queue_draw_sprite(MENU_CURSOR_X_POSITION, UI_ITEM_USE_MENU_FIRST_ITEM_Y - 1 + (menu_cursor_selecting_index << 3), 8, 8, 48, 0, uiSpriteSlot);
+            queue_draw_sprite(MENU_CURSOR_X_POSITION, UI_ITEM_USE_MENU_FIRST_ITEM_Y - 1 + (menu_cursor_selecting_index << 3), 8, 8, 48, 56, uiSpriteSlot);
         }
     }
     
