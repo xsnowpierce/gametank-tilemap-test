@@ -20,6 +20,7 @@
 #include "../gen/assets/sfx.h"
 
 #include "../ui_defs.h"
+#include "../sprite_atlas/ui_spritesheet_atlas.h"
 
 void cancel_order_menu();
 void preload_menu_into_vram();
@@ -147,19 +148,19 @@ static void draw_unit(){
 #define MENU_CURSOR_Y_STARTING_POSITION FIRST_POSITION_Y - 1
 
 void draw_order_ui(){
-    queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y, 40, 28, 48, 0, uiSpriteSlot); // background
-    queue_draw_sprite(UI_OFFSET_X + 3, FIRST_POSITION_Y, 23, 6, 41, 38, uiSpriteSlot); // attack
+    queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y, 40, 28, UNIT_ORDER_MENU_BACKGROUND_X, UNIT_ORDER_MENU_BACKGROUND_Y, uiSpriteSlot); // background
+    queue_draw_sprite(UI_OFFSET_X + 3, FIRST_POSITION_Y, 23, 6, TEXT_ATTACK_X, TEXT_ATTACK_Y, uiSpriteSlot); // attack
     //queue_draw_sprite(UI_OFFSET_X + 3, SECOND_POSITION_Y, 16, 6, 24, 115, uiSpriteSlot); // item
     //queue_draw_sprite(UI_OFFSET_X + 3, THIRD_POSITION_Y, 16, 6, 40, 115, uiSpriteSlot); // wait
 
-    queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y + 30, 40, 9, 48, 28, uiSpriteSlot) // equipped item background
-    queue_draw_sprite(UI_OFFSET_X + 3, UI_OFFSET_Y + 32, 34, 7, 0, 120, TEXT_BANK); // equipped item name
+    queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y + 29, 40, 10, EQUIPPED_ITEM_BACKGROUND_X, EQUIPPED_ITEM_BACKGROUND_Y, uiSpriteSlot) // equipped item background
+    queue_draw_sprite(UI_OFFSET_X + 3, UI_OFFSET_Y + 31, 34, 7, 0, 120, TEXT_BANK); // equipped item name
 
     // player menu cursor
     if(current_sprite_index == 0){
-        queue_draw_sprite(MENU_CURSOR_X_POSITION, MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, 40, 56, uiSpriteSlot);
+        queue_draw_sprite(MENU_CURSOR_X_POSITION, MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, MENU_SELECTOR_SPRITE_0_X, MENU_SELECTOR_SPRITE_0_Y, uiSpriteSlot);
     }else{
-        queue_draw_sprite(MENU_CURSOR_X_POSITION, MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, 48, 56, uiSpriteSlot);
+        queue_draw_sprite(MENU_CURSOR_X_POSITION, MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, MENU_SELECTOR_SPRITE_1_X, MENU_SELECTOR_SPRITE_1_Y, uiSpriteSlot);
     }
 }
 

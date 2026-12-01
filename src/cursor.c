@@ -12,6 +12,8 @@
 #include "gt/audio/music.h"
 #include "gen/assets/sfx.h"
 
+#include "../sprite_atlas/ui_spritesheet_atlas.h"
+
 static void on_cursor_move();
 static void query_free_movement();
 static void query_locked_movement(vector_u8b *moveable_tiles, unsigned char moveable_tile_count, vector_u8b unit_position); 
@@ -260,9 +262,9 @@ static void on_cursor_move(){
 }
 
 void draw_cursor(){
-    queue_draw_sprite((cursor_tile_position_x << 3) - camera_x, (cursor_tile_position_y << 3) - camera_y, 8, 8, 40, 0 + (spriteUse << 3), uiSpriteSlot);
+    queue_draw_sprite((cursor_tile_position_x << 3) - camera_x, (cursor_tile_position_y << 3) - camera_y, 8, 8, CURSOR_SPRITE_0_X, CURSOR_SPRITE_0_Y + (spriteUse << 3), uiSpriteSlot);
 }
 
 void draw_cursor_selecting(){
-    queue_draw_sprite((cursor_tile_position_x << 3) - camera_x, (cursor_tile_position_y << 3) - camera_y, 8, 8, 40, 0 + (spriteUse << 3) + 16, uiSpriteSlot);
+    queue_draw_sprite((cursor_tile_position_x << 3) - camera_x, (cursor_tile_position_y << 3) - camera_y, 8, 8, CURSOR_SPRITE_1_X, CURSOR_SPRITE_1_Y + (spriteUse << 3), uiSpriteSlot);
 }
