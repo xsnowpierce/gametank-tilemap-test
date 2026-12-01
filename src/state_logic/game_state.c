@@ -10,6 +10,7 @@
 #include "unit_order_menu_item_menu.h"
 
 #include "../gen/assets/ui.h"
+#include "../gen/assets/textbox.h"
 #include "../map/map_drawing.h"
 #include "../map/unit_data.h"
 #include "../cursor.h"
@@ -25,6 +26,7 @@ unsigned char current_map_id;
 Unit unit_array[MAX_UNIT_COUNT];
 
 SpriteSlot uiSpriteSlot;
+SpriteSlot textboxSpriteSlot;
 Unit *currentSelectedUnit;
 
 // state variable holders
@@ -33,6 +35,7 @@ vector_u8b starting_cursor_position;
 
 void do_ram_loading(){
     uiSpriteSlot = allocate_sprite(&ASSET__ui__uitilesheet_bmp_load_list);
+    textboxSpriteSlot = allocate_sprite(&ASSET__textbox__textbox_bmp_load_list);
 }
 
 void game_load_map(unsigned char map_id){
