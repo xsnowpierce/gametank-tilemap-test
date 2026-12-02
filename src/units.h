@@ -9,8 +9,11 @@
 #define MAX_UNIT_COUNT 30
 #define EQUIP_NULL 255
 
+#define UNIT_TEAM_RED 1
+#define UNIT_TEAM_BLUE 0
+
 enum UNIT_JOB {
-    NULL = 0, SWORDSMAN = 1, MAGE = 2, VAMPIRE = 3
+    NULL = 0, KNIGHT = 1, PRIEST = 2, VAMPIRE = 3
 };
 
 typedef struct {

@@ -176,12 +176,12 @@ vector_u8b get_unit_sprite_point(enum UNIT_JOB type, unsigned char team_id){
     vector_u8b return_vector;
 
     switch(type){
-        case SWORDSMAN:
+        case KNIGHT:
             return_vector.x = 0;
             return_vector.y = 0;
             break;
 
-        case MAGE:
+        case PRIEST:
             return_vector.x = 0;
             return_vector.y = 8;
             break;
@@ -206,12 +206,12 @@ vector_u8b get_unit_sprite_point(enum UNIT_JOB type, unsigned char team_id){
 
 char* get_job_name(enum UNIT_JOB job){
     switch(job){
-        case SWORDSMAN:
-            return "BLADE";
-        case MAGE:
-            return "MAGE";
+        case KNIGHT:
+            return "Knight";
+        case PRIEST:
+            return "Priest";
         case VAMPIRE:
-            return "BLOOD";
+            return "Blood";
         default:
             return "NULL";
     }
