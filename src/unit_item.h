@@ -17,6 +17,9 @@ typedef struct {
     // sword values
     unsigned char strength;
     unsigned char accuracy;
+
+    // the distance (in tiles) from the unit in which the item can be used.
+    unsigned char target_range;
     
     // potion values
     int healing;
@@ -36,6 +39,7 @@ typedef enum {
 
     ITEM_ID_IRON_SWORD,
     ITEM_ID_HEALING_POTION,
+    ITEM_ID_FIREBALL_STAFF,
     
     
     
@@ -46,9 +50,10 @@ typedef enum {
 #define ITEM_NAME_MAX_CHARACTER_LIMIT 8
 
 static const Item ITEM_DATABASE[ITEM_ID_MAX_COUNT_END] = {
-    { ITEM_EMPTY,  "--------",       0,  0,  0 },
-    { ITEM_WEAPON, "SWORD", 12, 50,  0 },
-    { ITEM_POTION, "POTION",      0,  0, 25 }
+    { ITEM_EMPTY,  "--------",       0,  0,  0 , 0},
+    { ITEM_WEAPON, "Sword", 12, 50,  1 , 0},
+    { ITEM_POTION, "Potion",      0,  0, 1, 25 },
+    { ITEM_WEAPON, "Fireball",      0,  0, 2 , 0}
 };
 
 #endif

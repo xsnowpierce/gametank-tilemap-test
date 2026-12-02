@@ -195,10 +195,27 @@ static void try_press_on_item(){
     }
 }
 
+static void player_use_item(){
+    const Item *target_item_data = &ITEM_DATABASE[currentSelectedUnit->inventory.slots[menu_cursor_selecting_index]];
+
+    // todo add item activity here
+    switch(target_item_data->type){
+        case ITEM_EMPTY:
+            return;
+        
+        case ITEM_WEAPON:
+            break;
+        
+        case ITEM_POTION:
+            break;
+    }
+}
+
 static void item_use_menu_accept_pressed(){
     switch(menu_cursor_selecting_index){
         case 0:
             // either item equipped or used
+            player_use_item();
             break;
         case 1:
             // item giving to another 
