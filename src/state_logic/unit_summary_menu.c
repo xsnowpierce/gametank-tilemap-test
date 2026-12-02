@@ -17,10 +17,12 @@
 #include "../ui_defs.h"
 #include "../sprite_atlas/ui_spritesheet_atlas.h"
 
+#include "../decimal_convert.h"
+
 // user specified definitions
 #define UNIT_NAME_MAX_CHARACTERS 6
 #define JOB_NAME_MAX_CHARACTERS 9
-#define HEALTH_MAX_CHARACTERS 2
+#define HEALTH_MAX_CHARACTERS 5
 
 // macros that should be auto defined
 #define UNIT_NAME_PIXEL_WIDTH (UNIT_NAME_MAX_CHARACTERS * PIXELS_PER_TEXT_CHARACTER)
@@ -37,7 +39,7 @@ static void cancel_selecting_unit();
 void initialize_state_unit_summary_menu(){
 
     push_rom_bank();
-    change_rom_bank(BANK_PROG0);
+    change_rom_bank(BANK_PROG1);
     print_unit_information_into_gram();
     pop_rom_bank();
 
@@ -85,9 +87,12 @@ void draw_state_unit_summary_menu(){
     }
 }
 
-#pragma code-name (push, "PROG0")
-void print_unit_information_into_gram(){
+#pragma code-name (push, "PROG1")
+
+static void print_unit_information_into_gram(){
     char i;
+    char* current_health_string = get_decimal_string_from_num_with_zeroes(currentSelectedUnit->currentHealthPoints);
+    char* max_health_string = get_decimal_string_from_num_with_zeroes(get_unit_max_health_value(&currentSelectedUnit->unitStats));
 
     // now draw onto this somehow
     direct_prepare_sprite_ram_array_mode(TEXT_BANK);
@@ -115,22 +120,28 @@ void print_unit_information_into_gram(){
         bittext_draw_char(' ');
     }
     bittext_set_x(0);
-    //bittext_set_y(8);
-    bittext_write_str("1");
-    bittext_write_str("2");
-    bittext_write_str("3");
-    bittext_write_str("4");
+    bittext_write_str(current_health_string);
+    bittext_write_str("/");
+    bittext_write_str(max_health_string);
 }
-#pragma code-name (pop)
 
-static void draw_unit_information(){
+static void private_draw_unit_information(){
     // TODO: make it so that if the cursor/unit is blocked by the UI area,
     // render the screen on the right side instead.
     queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y, 40, 36, SUMMARY_MENU_BACKGROUND_X, SUMMARY_MENU_BACKGROUND_Y, uiSpriteSlot); // background
     queue_draw_sprite(UI_OFFSET_X + 3, UI_OFFSET_Y + 3, UNIT_NAME_PIXEL_WIDTH, 8, 0, 0, TEXT_BANK); // name 
     queue_draw_sprite(UI_OFFSET_X + 3, UI_OFFSET_Y + 11, JOB_NAME_PIXEL_WIDTH, 8, 0, 8, TEXT_BANK); // job
-    queue_draw_sprite(UI_OFFSET_X + 15, UI_OFFSET_Y + 27, HEALTH_PIXEL_WIDTH, 8, 0, 16, TEXT_BANK); // hp current
-    queue_draw_sprite(UI_OFFSET_X + 27, UI_OFFSET_Y + 27, HEALTH_PIXEL_WIDTH, 8, HEALTH_PIXEL_WIDTH, 16, TEXT_BANK); // hp max
+    queue_draw_sprite(UI_OFFSET_X + 18, UI_OFFSET_Y + 27, HEALTH_PIXEL_WIDTH, 8, 0, 16, TEXT_BANK); // hp
+}
+
+#pragma code-name (pop)
+
+
+static void draw_unit_information(){
+    push_rom_bank();
+    change_rom_bank(BANK_PROG1);
+    private_draw_unit_information();
+    pop_rom_bank();
 }
 
 static void cancel_selecting_unit(){

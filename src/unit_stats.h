@@ -4,16 +4,17 @@
 typedef struct {
     unsigned char strength;
     unsigned char speed;
+    unsigned char wisdom;
     unsigned char stamina;
     unsigned char movementRange;
 } Statistics;
 
 inline unsigned char get_unit_max_health_value(Statistics *unitStats){
-    return (unitStats->strength >> 1) + unitStats->stamina;
-}
-
-inline unsigned char get_unit_speed_value(Statistics *unitStats){
-    return (unitStats->stamina >> 1) + unitStats->speed;
+    unsigned char health_value = ((unitStats->strength >> 1) + unitStats->stamina);
+    if(health_value < 99){
+        return health_value;
+    }
+    return 99;
 }
 
 #endif

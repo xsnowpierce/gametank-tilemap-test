@@ -18,7 +18,7 @@ typedef struct {
     enum UNIT_JOB unitJob;
     const char* unitName;
     Statistics unitStats;
-
+    unsigned char currentHealthPoints;
     /*
     
     */

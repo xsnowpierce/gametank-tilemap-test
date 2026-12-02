@@ -39,6 +39,7 @@ void do_ram_loading(){
 }
 
 void game_load_map(unsigned char map_id){
+    unsigned char i, size;
     current_map_id = map_id;
     load_map_id(map_id);
 
@@ -47,6 +48,16 @@ void game_load_map(unsigned char map_id){
     change_rom_bank(BANK_PROG0);
     memcpy(unit_array, game_unit_array[map_id], sizeof(game_unit_array[map_id]));
     pop_rom_bank();
+
+    for(i = 0; i < MAX_UNIT_COUNT; ++i){
+        if(unit_array[i].unitJob != 0){
+            // unit exists
+            if(unit_array[i].currentHealthPoints == 255){
+                // unit has infinite hp, set it to the max value
+                unit_array[i].currentHealthPoints = get_unit_max_health_value(&unit_array[i].unitStats);
+            }
+        }
+    }
 
     draw_unit_sprites_into_sram(unit_array, MAX_UNIT_COUNT);
 }
