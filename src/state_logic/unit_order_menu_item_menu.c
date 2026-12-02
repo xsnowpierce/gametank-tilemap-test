@@ -96,7 +96,14 @@ static void private_queue_draw_to_screen(){
         queue_draw_sprite(UI_OFFSET_X, UI_ITEM_USE_MENU_Y_POSITION, 40, 28, ITEM_USE_MENU_BACKGROUND_X, ITEM_USE_MENU_BACKGROUND_Y, uiSpriteSlot); // background
     
         if(current_selection_spot == ITEM_OPTIONS_EQUIP){
-            queue_draw_sprite(UI_OFFSET_X + 3, UI_ITEM_USE_MENU_FIRST_ITEM_Y, 19, 6, TEXT_EQUIP_X, TEXT_EQUIP_Y, uiSpriteSlot); // EQUIP text
+            // check if the item is actually the equpped item right now
+            if(currentSelectedUnit->equipped_inventory_slot == banked_cursor_selecting_index){
+                // currently equipped, show unequip
+                queue_draw_sprite(UI_OFFSET_X + 3, UI_ITEM_USE_MENU_FIRST_ITEM_Y, 23, 6, TEXT_REMOVE_X, TEXT_REMOVE_Y, uiSpriteSlot); // REMOVE text
+            }else{
+                // not equipped, show equip
+                queue_draw_sprite(UI_OFFSET_X + 3, UI_ITEM_USE_MENU_FIRST_ITEM_Y, 19, 6, TEXT_EQUIP_X, TEXT_EQUIP_Y, uiSpriteSlot); // EQUIP text
+            }
         }
 
         else if(current_selection_spot == ITEM_OPTIONS_USABLE){
@@ -201,13 +208,28 @@ static void player_use_item(){
     // todo add item activity here
     switch(target_item_data->type){
         case ITEM_EMPTY:
+            menu_cursor_selecting_index = banked_cursor_selecting_index;
+            banked_cursor_selecting_index = 0;
+            current_selection_spot = ROOT_MENU;
             return;
         
         case ITEM_WEAPON:
-            break;
+            if(currentSelectedUnit->equipped_inventory_slot == banked_cursor_selecting_index){
+                // unequip item here
+                currentSelectedUnit->equipped_inventory_slot = EQUIP_NULL;
+            }else{
+                // equip the item here
+                currentSelectedUnit->equipped_inventory_slot = banked_cursor_selecting_index;
+            }
+            menu_cursor_selecting_index = banked_cursor_selecting_index;
+            banked_cursor_selecting_index = 0;
+            current_selection_spot = ROOT_MENU;
+            return;
         
         case ITEM_POTION:
-            break;
+            // we will then enter into a healing mode, able to choose anyone in a 1 tile radius of the user
+            // and the user theirself
+            return;
     }
 }
 

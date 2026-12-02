@@ -53,5 +53,7 @@
 #define TEXT_EQUIP_X 48
 #define TEXT_EQUIP_Y 50
 
+#define TEXT_REMOVE_X 48
+#define TEXT_REMOVE_Y 56
 
 #endif
