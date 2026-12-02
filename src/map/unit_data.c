@@ -1,4 +1,5 @@
 #include "unit_data.h"
+#include "../units.h"
 
 #pragma rodata-name (push, "PROG0")
 const Unit game_unit_array[MAP_COUNT][MAX_UNIT_COUNT] = {

@@ -1,12 +1,10 @@
 #ifndef UNITS_H
 #define UNITS_H
 
-#include "gt/gfx/sprites.h"
 #include "unit_stats.h"
 #include "vector.h"
 #include "unit_item.h"
 
-#define MAX_UNIT_COUNT 30
 #define EQUIP_NULL 255
 
 #define UNIT_TEAM_RED 1
@@ -16,7 +14,7 @@ enum UNIT_JOB {
     NULL = 0, KNIGHT = 1, PRIEST = 2, VAMPIRE = 3
 };
 
-typedef struct {
+typedef struct Unit {
     // UNIT INFORMATION
     enum UNIT_JOB unitJob;
     const char* unitName;

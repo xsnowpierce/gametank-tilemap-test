@@ -1,7 +1,6 @@
 #ifndef MAP_MOVING_H
 #define MAP_MOVING_H
 
-#include "../units.h"
 #include "../vector.h"
 
 #define MAP_WIDTH 32
@@ -20,6 +19,8 @@
 #define NO_PARENT 0xFFFFu
 
 #define UNIT_MOVE_LIMIT 8
+
+typedef struct Unit Unit;
 
 void calculate_reachable_tiles(unsigned char map_id, Unit *target_unit, Unit *unit_array);
 void calculate_unit_path_to_tile(Unit *unit, vector_u8b destination);

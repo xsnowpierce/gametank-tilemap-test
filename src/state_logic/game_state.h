@@ -1,9 +1,14 @@
 #ifndef GAME_STATE_H
 #define GAME_STATE_H
 
+#include "../vector.h"
+#include "../gt/gfx/sprites.h"
+#include "../map/map_defs.h"
 #include "../units.h"
 
 #define WALKING_SPRITE_ANIMATION_FRAME_LENGTH 20
+
+
 
 enum GAME_STATE {
     CURSOR_MOVEMENT, UNIT_SUMMARY_MENU, CHOOSING_MOVEMENT_PATH, 

@@ -10,7 +10,7 @@ typedef enum {
     ITEM_POTION
 } ITEM_TYPE;
 
-typedef struct {
+typedef struct Item {
     ITEM_TYPE type;
     const char *itemName;
 
@@ -25,7 +25,7 @@ typedef struct {
     int healing;
 } Item;
 
-typedef struct {
+typedef struct Inventory {
     unsigned char slots[UNIT_INVENTORY_SIZE];
 } Inventory;
 
@@ -46,14 +46,6 @@ typedef enum {
     ITEM_ID_MAX_COUNT_END // Leave this last
 } ITEM_ID;
 
-// ITEM NAME MAX CHARACTER NAME LIMIT IS 8
-#define ITEM_NAME_MAX_CHARACTER_LIMIT 8
-
-static const Item ITEM_DATABASE[ITEM_ID_MAX_COUNT_END] = {
-    { ITEM_EMPTY,  "--------",       0,  0,  0 , 0},
-    { ITEM_WEAPON, "Sword", 12, 50,  1 , 0},
-    { ITEM_POTION, "Potion",      0,  0, 1, 25 },
-    { ITEM_WEAPON, "Fireball",      0,  0, 2 , 0}
-};
+extern const Item ITEM_DATABASE[ITEM_ID_MAX_COUNT_END];
 
 #endif

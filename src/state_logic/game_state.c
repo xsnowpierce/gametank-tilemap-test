@@ -1,7 +1,5 @@
 #include "game_state.h"
 
-
-
 #include "cursor_movement.h"
 #include "unit_summary_menu.h"
 #include "choosing_movement_path.h"

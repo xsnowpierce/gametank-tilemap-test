@@ -1,5 +1,6 @@
 #include "map_moving.h"
 #include "map_defs.h"
+#include "../units.h"
 #include "../gt/banking.h"
 #include "../gen/bank_nums.h"
 

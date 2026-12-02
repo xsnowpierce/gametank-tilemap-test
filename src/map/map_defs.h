@@ -4,6 +4,7 @@
 #include "../gt/gfx/sprites.h"
 #include "../vector.h"
 
+#define MAX_UNIT_COUNT 30
 #define MAP_MAX_TILE_SIZE 1024
 #define MAP_WIDTH 32
 #define MAP_HEIGHT 32

@@ -2,7 +2,6 @@
 #define UNIT_DATA_H
 
 #include "../units.h"
-#include "../unit_item.h"
 
 #define MAP_COUNT 1
 #define MAX_UNIT_COUNT 30
