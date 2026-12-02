@@ -266,5 +266,5 @@ void draw_cursor(){
 }
 
 void draw_cursor_selecting(){
-    queue_draw_sprite((cursor_tile_position_x << 3) - camera_x, (cursor_tile_position_y << 3) - camera_y, 8, 8, CURSOR_SPRITE_1_X, CURSOR_SPRITE_1_Y + (spriteUse << 3), uiSpriteSlot);
+    queue_draw_sprite((cursor_tile_position_x << 3) - camera_x, (cursor_tile_position_y << 3) - camera_y, 8, 8, CURSOR_SELECTED_SPRITE_0_X, CURSOR_SELECTED_SPRITE_0_Y + (spriteUse << 3), uiSpriteSlot);
 }
