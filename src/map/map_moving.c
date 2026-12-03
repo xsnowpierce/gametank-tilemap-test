@@ -26,7 +26,6 @@ unsigned char current_reachable_tiles_count;
 vector_u8b target_movement_path[UNIT_MOVE_LIMIT + 1];
 unsigned char target_movement_path_length;
 
-/* Map position of a node index, computed on the fly. */
 static int node_map_x(unsigned int n) {
     return (int) window_origin.x + (int)(n % MOVE_WINDOW_WIDTH) - UNIT_MOVE_LIMIT;
 }
@@ -68,10 +67,8 @@ static void try_expanding_range(unsigned int target_node, unsigned char next_dis
     current_reachable_tiles[current_reachable_tiles_count++] = position;
 }
 
-static void expand_from(unsigned int current_node, unsigned char next_distance,
-                        unsigned char unit_team_id, unsigned char map_id, Unit *unit_array) {
-    unsigned int x = current_node % MOVE_WINDOW_WIDTH;
-    unsigned int y = current_node / MOVE_WINDOW_WIDTH;
+static void expand_from_tile(unsigned int current_node, unsigned char next_distance, unsigned char unit_team_id, unsigned char map_id, Unit *unit_array) {
+    unsigned int x = current_node % MOVE_WINDOW_WIDTH, y = current_node / MOVE_WINDOW_WIDTH;
 
     if (x > 0) {
         try_expanding_range(current_node - 1, next_distance, unit_team_id, map_id, unit_array);
@@ -131,7 +128,7 @@ void calculate_reachable_tiles(unsigned char map_id, Unit *target_unit, Unit *un
 
         for (i = 0; i < NODE_COUNT; ++i) {
             if (node_distance_map[i] == distance) {
-                expand_from(i, distance + 1, target_unit->unit_team_id + 1, map_id, unit_array);
+                expand_from_tile(i, distance + 1, target_unit->unit_team_id + 1, map_id, unit_array);
             }
         }
 
@@ -143,18 +140,17 @@ void calculate_reachable_tiles(unsigned char map_id, Unit *target_unit, Unit *un
 #pragma code-name (pop)
 
 #pragma code-name (push, "PROG1")
-static unsigned int find_previous_node(unsigned int node, unsigned char want_d) {
-    unsigned int x = node % MOVE_WINDOW_WIDTH;
-    unsigned int y = node / MOVE_WINDOW_WIDTH;
+static unsigned int find_previous_node(unsigned int current_node, unsigned char target_distance) {
+    unsigned int x = current_node % MOVE_WINDOW_WIDTH, y = current_node / MOVE_WINDOW_WIDTH;
 
-    if (x > 0 && node_distance_map[node - 1] == want_d)
-        return node - 1;
-    if (x + 1 < MOVE_WINDOW_WIDTH && node_distance_map[node + 1] == want_d)
-        return node + 1;
-    if (y > 0 && node_distance_map[node - MOVE_WINDOW_WIDTH] == want_d)
-        return node - MOVE_WINDOW_WIDTH;
+    if (x > 0 && node_distance_map[current_node - 1] == target_distance)
+        return current_node - 1;
+    if (x + 1 < MOVE_WINDOW_WIDTH && node_distance_map[current_node + 1] == target_distance)
+        return current_node + 1;
+    if (y > 0 && node_distance_map[current_node - MOVE_WINDOW_WIDTH] == target_distance)
+        return current_node - MOVE_WINDOW_WIDTH;
 
-    return node + MOVE_WINDOW_WIDTH;
+    return current_node + MOVE_WINDOW_WIDTH;
 }
 
 void calculate_unit_path_to_tile(Unit *unit, vector_u8b destination){

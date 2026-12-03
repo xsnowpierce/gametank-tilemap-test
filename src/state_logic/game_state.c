@@ -17,6 +17,9 @@
 
 #include "unit_selected_flicker.h"
 
+#include "../gt/audio/music.h"
+#include "../gen/assets/sfx.h"
+
 #include "../gt/banking.h"
 #include "../gen/bank_nums.h"
 
@@ -59,6 +62,7 @@ void game_load_map(unsigned char map_id){
     }
 
     draw_unit_sprites_into_sram(unit_array, MAX_UNIT_COUNT);
+    //play_song(&ASSET__sfx__giselle_mid, REPEAT_LOOP);
 }
 
 void change_game_state(enum GAME_STATE targetState){
