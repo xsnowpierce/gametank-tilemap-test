@@ -5,7 +5,7 @@
 #include "../gt/gfx/gfx_sys.h"
 #include "../gt/gfx/sprites.h"
 #include "../gt/gfx/draw_queue.h"
-#include "map_defs.h"
+#include "map_data.h"
 #include "../gt/banking.h"
 #include "../gen/bank_nums.h"
 #include "map_sprite_animation.h"
@@ -23,15 +23,20 @@ void draw();
 #define MAP_HEIGHT 32
 
 SpriteSlot currentTileset;
-const unsigned char *target_map_level;
 
-int load_map_id(unsigned char map_id){
+void load_map_id(unsigned char map_id){
     push_rom_bank();
     change_rom_bank(BANK_PROG0);
 
     load_map_into_gram(map_id);
 
     pop_rom_bank();
+}
+
+void draw_level_map(){
+    direct_prepare_sprite_mode(QUADRANT_0 | current_animated_bank);
+    DIRECT_DRAW_SPRITE(0, 0, 127, 127, 128 + camera_x, 128 + camera_y);
+    await_drawing();
 }
 
 #pragma code-name (push, "PROG0")
@@ -47,7 +52,6 @@ int load_map_into_gram(unsigned char map_id){
     // disable interrupts before we do the heavy function
     __asm__("SEI");
 
-    target_map_level = get_map_from_id(map_id);
     // load the map now
     for (chunk_y = 0; chunk_y < MAP_HEIGHT; chunk_y += TILES_PER_ROW) {
         for (chunk_x = 0; chunk_x < MAP_WIDTH; chunk_x += TILES_PER_ROW) {
@@ -68,7 +72,7 @@ int load_map_into_gram(unsigned char map_id){
 
                     source_index = (map_y << 5) + map_x;
 
-                    draw_tile_into_gram(x,y, target_map_level[source_index] ,current_quadrant);
+                    draw_tile_into_gram(x,y, game_level_array[map_id][source_index] ,current_quadrant);
                 }
             }
             current_quadrant -= QUADRANT_1;
@@ -80,10 +84,7 @@ int load_map_into_gram(unsigned char map_id){
 
     return 0;
 }
-#pragma code-name (pop)
 
-
-#pragma code-name (push, "PROG0")
 void draw_tile_into_gram(unsigned char tile_x, unsigned char tile_y, unsigned char tile_id, unsigned char target_quadrant) {
     static const unsigned char banks[] = { 7, 6, 5 };
     unsigned char b, i, j, tile_pixels[TILE_SIZE << 3];
@@ -121,16 +122,8 @@ void draw_tile_into_gram(unsigned char tile_x, unsigned char tile_y, unsigned ch
         }
     }
 }
-#pragma code-name (pop)
 
-#pragma code-name(push, "PROG0")
-void redraw_tile(unsigned char tile_x, unsigned char tile_y, unsigned char target_quadrant){
-    draw_tile_into_gram(tile_x, tile_y, target_map_level[(tile_y << 5) + tile_x], target_quadrant);
+void redraw_tile(unsigned char tile_x, unsigned char tile_y, unsigned char map_id, unsigned char target_quadrant){
+    draw_tile_into_gram(tile_x, tile_y, game_level_array[map_id][(tile_y << 5) + tile_x], target_quadrant);
 }
 #pragma code-name (pop)
-
-void draw_level_map(){
-    direct_prepare_sprite_mode(QUADRANT_0 | current_animated_bank);
-    DIRECT_DRAW_SPRITE(0, 0, 127, 127, 128 + camera_x, 128 + camera_y);
-    await_drawing();
-}
