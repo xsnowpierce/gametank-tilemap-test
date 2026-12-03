@@ -71,5 +71,6 @@ int main () {
         flip_pages();
         tick_music();
     }
+    
     return 0;
 }
