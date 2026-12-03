@@ -17,7 +17,7 @@ enum TARGETTING_RESULT {
 };
 
 
-void create_targetting_parameters(enum TARGET_TYPE targetType, unsigned char targetRange, enum GAME_STATE return_to_game_state);
+void create_targetting_parameters(enum TARGET_TYPE targetType, vector_u8b unit_position, unsigned char targetRange, enum GAME_STATE from_game_state);
 
 extern enum TARGETTING_RESULT target_result;
 extern Unit *resultingTargettedUnit;
