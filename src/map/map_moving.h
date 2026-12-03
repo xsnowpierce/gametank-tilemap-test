@@ -12,7 +12,7 @@
 typedef struct Unit Unit;
 
 void calculate_reachable_tiles(unsigned char map_id, Unit *target_unit, Unit *unit_array);
-void calculate_unit_path_to_tile(Unit *unit, vector_u8b destination);
+void calculate_unit_path_to_tile(vector_u8b destination);
 
 // checks whether a unit is on the given tile.
 // Returns with 0 if there are none. Returns with 1 or 2 if there is, and the given team ID

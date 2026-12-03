@@ -153,7 +153,7 @@ static unsigned int find_previous_node(unsigned int current_node, unsigned char 
     return current_node + MOVE_WINDOW_WIDTH;
 }
 
-void calculate_unit_path_to_tile(Unit *unit, vector_u8b destination){
+void calculate_unit_path_to_tile(vector_u8b destination){
     int current_window_x, current_window_y;
     unsigned int current_node, i;
     unsigned char current_node_distance;
