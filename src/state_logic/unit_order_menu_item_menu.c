@@ -38,7 +38,7 @@ static SELECTION_SPOT current_selection_spot;
 static void load_inventory_menu_into_vram(){
     unsigned char i = 0;
 
-    for(i = 0; i < 7; ++i){
+    for(i = 0; i < UNIT_INVENTORY_SIZE; ++i){
         const Item *units_item = &ITEM_DATABASE[currentSelectedUnit->inventory.slots[i]];
         direct_prepare_sprite_ram_array_mode(TEXT_BANK);
         bittext_set_x(64);
@@ -79,15 +79,15 @@ static void draw_unit(){
 #define ITEM_USE_MENU_FIRST_Y_POSITION      UI_OFFSET_Y + 3 + 63
 
 static void private_queue_draw_to_screen(){
-    queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y, 40, 62, INVENTORY_MENU_BACKGROUND_X, INVENTORY_MENU_BACKGROUND_Y, uiSpriteSlot); // background
+    queue_draw_sprite(UI_OFFSET_X, UI_OFFSET_Y, 43, 44, INVENTORY_MENU_BACKGROUND_X, INVENTORY_MENU_BACKGROUND_Y, uiSpriteSlot); // background
     queue_draw_sprite(UI_OFFSET_X + 3, UI_OFFSET_Y + 3, 32, 56, 64, 0, TEXT_BANK); // text items
 
     if(current_selection_spot == ROOT_MENU){
         // player menu cursor for root menu
         if(current_sprite_index == 0){
-            queue_draw_sprite(MENU_CURSOR_X_POSITION, ROOT_MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, MENU_SELECTOR_SPRITE_0_X, MENU_SELECTOR_SPRITE_0_Y, uiSpriteSlot);
+            queue_draw_sprite(MENU_CURSOR_X_POSITION + 4, ROOT_MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, MENU_SELECTOR_SPRITE_0_X, MENU_SELECTOR_SPRITE_0_Y, uiSpriteSlot);
         }else{
-            queue_draw_sprite(MENU_CURSOR_X_POSITION, ROOT_MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, MENU_SELECTOR_SPRITE_1_X, MENU_SELECTOR_SPRITE_1_Y, uiSpriteSlot);
+            queue_draw_sprite(MENU_CURSOR_X_POSITION + 4, ROOT_MENU_CURSOR_Y_STARTING_POSITION + (menu_cursor_selecting_index << 3), 8, 8, MENU_SELECTOR_SPRITE_1_X, MENU_SELECTOR_SPRITE_1_Y, uiSpriteSlot);
         }
     }
     
@@ -106,7 +106,7 @@ static void private_queue_draw_to_screen(){
         }
 
         else if(current_selection_spot == ITEM_OPTIONS_USABLE){
-            queue_draw_sprite(UI_OFFSET_X + 3, UI_ITEM_USE_MENU_FIRST_ITEM_Y, 19, 6, TEXT_USE_X, TEXT_USE_Y, uiSpriteSlot); // USE text
+            queue_draw_sprite(UI_OFFSET_X + 3, UI_ITEM_USE_MENU_FIRST_ITEM_Y, 11, 6, TEXT_USE_X, TEXT_USE_Y, uiSpriteSlot); // USE text
         }
 
         // player menu cursor for item using
@@ -129,8 +129,8 @@ static void update_menu_cursor_sprite(){
     }
 }
 
-#define MAX_CURSOR_POSITION_ROOT_MENU 6
-#define MAX_CURSOR_POSITION_ITEM_USE_MENU 2
+#define MAX_CURSOR_POSITION_ROOT_MENU   UNIT_INVENTORY_SIZE - 1
+#define MAX_CURSOR_POSITION_ITEM_USE_MENU   2
 
 static void player_pressed_arrow_key(){
     play_sound_effect(ASSET__sfx__cursor_move_sound_sfx_ID, 0);

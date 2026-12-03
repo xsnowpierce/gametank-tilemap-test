@@ -1,7 +1,7 @@
 #ifndef UNIT_ITEM_H
 #define UNIT_ITEM_H
 
-#define UNIT_INVENTORY_SIZE 8
+#define UNIT_INVENTORY_SIZE 5
 
 // The type of item it is. This will determine how the item will be handled by the program.
 typedef enum {
