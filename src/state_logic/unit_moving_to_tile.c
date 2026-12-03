@@ -13,7 +13,7 @@
 
 void progress_to_unit_order_menu();
 void increment_tile_movement();
-void set_next_tile_target();
+unsigned char set_next_tile_target();
 void private_init();
 void private_update();
 vector_u8b calculate_drawing_position();
@@ -22,8 +22,6 @@ vector_u8b calculate_drawing_position();
 
 #define MOVEMENT_FRAMES_UNTIL_MOVE_TICK 2
 unsigned char current_movement_frames_until_tick;
-
-unsigned char current_tile_progression;
 
 vector_u8b target_tile_position;
 
@@ -84,17 +82,23 @@ void private_init(){
 
     drawing_offset.x = 0;
     drawing_offset.y = 0;
-    current_tile_progression = 0;
     current_sprite_animation_frame = 0;
     current_movement_frames_until_tick = MOVEMENT_FRAMES_UNTIL_MOVE_TICK;
 
-    calculate_unit_path_to_tile(currentSelectedUnit, clicked_position);
+    target_tile_position = clicked_position;
 
-    if (target_movement_path_length <= 0 ||
-        clicked_position.x == currentSelectedUnit->tile_position.x && clicked_position.y == currentSelectedUnit->tile_position.y) {
+    if (clicked_position.x == currentSelectedUnit->tile_position.x &&
+        clicked_position.y == currentSelectedUnit->tile_position.y) {
         progress_to_unit_order_menu();
         return;
     }
+
+    if (!set_next_tile_target()) {
+        progress_to_unit_order_menu();
+        return;
+    }
+
+    current_footstep_tick_value = 0;
     set_next_tile_target();
 
     current_footstep_tick_value = 0;
@@ -140,22 +144,24 @@ void increment_tile_movement(){
         || (move_step.y > 0 && drawing_offset.y >= TILE_SIZE)
         || (move_step.y < 0 && drawing_offset.y <= -TILE_SIZE))
     {
-        // we have reached the next tile, reset values and progress
         animation_tile_position = target_tile_position;
         drawing_offset.x = 0;
         drawing_offset.y = 0;
 
-        ++current_tile_progression;
+        // /* The next-step function reads the unit's current tile position. */
+        // currentSelectedUnit->tile_position = animation_tile_position;
 
-        if (current_tile_progression >= (target_movement_path_length - 1)) {
-            // we have reached the end of the animation, progress to the
-            // next part of the program.
-            
+        if (animation_tile_position.x == target_tile_position.x &&
+            animation_tile_position.y == target_tile_position.y) {
             progress_to_unit_order_menu();
             return;
         }
 
-        set_next_tile_target();
+        if (!set_next_tile_target()) {
+            progress_to_unit_order_menu();
+            return;
+        }
+
     }
 }
 vector_u8b calculate_drawing_position(){
@@ -175,33 +181,38 @@ void progress_to_unit_order_menu(){
     change_game_state(UNIT_ORDER_MENU);
 }
 
-void set_next_tile_target(){
+unsigned char set_next_tile_target() {
     vector_s8b difference_in_position;
 
-    target_tile_position = target_movement_path[current_tile_progression + 1];
+    if (!calculate_next_step_to_tile(current_map_id, currentSelectedUnit, unit_array, target_tile_position,&target_tile_position, animation_tile_position)) {
+        return 0;
+    }
 
-    difference_in_position.x = (signed char) target_tile_position.x - (signed char) animation_tile_position.x;
-    difference_in_position.y = (signed char) target_tile_position.y - (signed char) animation_tile_position.y;
+    difference_in_position.x =
+        (signed char)target_tile_position.x -
+        (signed char)animation_tile_position.x;
+    difference_in_position.y =
+        (signed char)target_tile_position.y -
+        (signed char)animation_tile_position.y;
 
     move_step.x = 0;
     move_step.y = 0;
-
     drawing_offset.x = 0;
     drawing_offset.y = 0;
 
     if (difference_in_position.x < 0) {
         move_step.x = -1;
-    }
-    else if (difference_in_position.x > 0) {
-        move_step.x =  1;
-    }
-
-    if (difference_in_position.y < 0) {
+    } else if (difference_in_position.x > 0) {
+        move_step.x = 1;
+    } else if (difference_in_position.y < 0) {
         move_step.y = -1;
+    } else if (difference_in_position.y > 0) {
+        move_step.y = 1;
+    } else {
+        return 0;
     }
 
-    else if (difference_in_position.y > 0) {
-        move_step.y =  1;
-    }
+    return 1;
 }
+
 #pragma code-name (pop)

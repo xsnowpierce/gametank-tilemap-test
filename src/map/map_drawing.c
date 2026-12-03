@@ -1,7 +1,6 @@
 #include "map_drawing.h"
 #include "../camera.h"
 #include "../gen/assets/tileset.h"
-#include "../gt/gametank.h"
 #include "../gt/gfx/draw_direct.h"
 #include "../gt/gfx/gfx_sys.h"
 #include "../gt/gfx/sprites.h"

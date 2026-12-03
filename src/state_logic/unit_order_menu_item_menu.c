@@ -1,7 +1,5 @@
 #include "unit_order_menu_item_menu.h"
 
-
-
 #include "../unit_item.h"
 #include "game_state.h"
 #include "../gt/gfx/draw_direct.h"
@@ -12,6 +10,7 @@
 #include "../map/map_sprite_animation.h"
 #include "../gt/input.h"
 #include "../unit_item.h"
+#include "unit_order_choosing_target.h"
 
 #include "../gt/banking.h"
 #include "../gen/bank_nums.h"
@@ -229,6 +228,8 @@ static void player_use_item(){
         case ITEM_POTION:
             // we will then enter into a healing mode, able to choose anyone in a 1 tile radius of the user
             // and the user theirself
+            create_targetting_parameters(TARGET_FRIENDLY_AND_SELF, target_item_data->target_range, UNIT_ORDER_MENU_ITEM_MENU);
+            change_game_state(UNIT_ORDER_CHOOSING_TARGET);
             return;
     }
 }

@@ -6,6 +6,7 @@
 #include "unit_moving_to_tile.h"
 #include "unit_order_menu.h"
 #include "unit_order_menu_item_menu.h"
+#include "unit_order_choosing_target.h"
 
 #include "../gen/assets/ui.h"
 #include "../gen/assets/textbox.h"
@@ -85,6 +86,9 @@ void initialize_game_state(enum GAME_STATE targetState){
         case UNIT_ORDER_MENU_ITEM_MENU:
             initialize_state_item_menu();
             break;
+        case UNIT_ORDER_CHOOSING_TARGET:
+            initialize_state_choosing_target();
+            break;
     }
 }
 
@@ -109,6 +113,9 @@ void update_game_state(enum GAME_STATE targetState){
             break;
         case UNIT_ORDER_MENU_ITEM_MENU:
             update_state_item_menu();
+            break;
+        case UNIT_ORDER_CHOOSING_TARGET:
+            update_state_choosing_target();
             break;
     }
 }
@@ -135,6 +142,9 @@ void draw_game_state(enum GAME_STATE targetState){
         case UNIT_ORDER_MENU_ITEM_MENU:
             draw_state_item_menu();
             break;
+        case UNIT_ORDER_CHOOSING_TARGET:
+            draw_state_choosing_target();
+            break;
     }
 }
 
@@ -157,6 +167,9 @@ void queue_draw_game_state(enum GAME_STATE targetState){
             break;
         case UNIT_ORDER_MENU_ITEM_MENU:
             queue_draw_state_item_menu();
+            break;
+        case UNIT_ORDER_CHOOSING_TARGET:
+            queue_draw_state_choosing_target();
             break;
     }
 }
