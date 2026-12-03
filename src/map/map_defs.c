@@ -4,19 +4,6 @@
 #include "../gt/banking.h" //Banking API
 #include "../gen/bank_nums.h"
 
-const unsigned char* get_map_from_id(unsigned char map_id){
-    const unsigned char* target_map_array;
-    push_rom_bank();
-    change_rom_bank(BANK_PROG0);
-
-    target_map_array = game_level_array[map_id];
-
-    pop_rom_bank();
-
-    return target_map_array;
-}
-
-
 enum TILE get_tile_from_point(unsigned char map_id, vector_u8b point){
     unsigned char return_value;
 
@@ -54,18 +41,9 @@ const char * get_tile_name_from_id(enum TILE tile_id){
     }
 }
 
-
-unsigned char get_tile_is_passable(enum TILE tile_id){
-    switch(tile_id){
-        case TILE_BLACK:
-            return 0;
-        case TILE_TREE:
-            return 0;
-        case TILE_MOUNTAIN:
-            return 0;
-        case TILE_WATER:
-            return 0;
-        default:
-            return 1;
-    }
+unsigned char get_tile_is_passable(enum TILE tile_id) {
+    return tile_id != TILE_BLACK
+        && tile_id != TILE_TREE
+        && tile_id != TILE_MOUNTAIN
+        && tile_id != TILE_WATER;
 }

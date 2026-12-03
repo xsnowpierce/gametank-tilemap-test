@@ -14,8 +14,6 @@ enum TILE {
     TILE_TALL_GRASS = 6, TILE_FLOWER_GRASS = 7, TILE_MOUNTAIN = 8
 };
 
-const unsigned char* get_map_from_id(unsigned char map_id);
-
 enum TILE get_tile_from_point(unsigned char map_id, vector_u8b point);
 
 const char * get_tile_name_from_id(enum TILE tile_id);
