@@ -1,194 +1,191 @@
 #include "map_moving.h"
 #include "map_defs.h"
 #include "../units.h"
+#include "../gt/gametank.h"
 
-unsigned char node_distance[NODE_COUNT];
-unsigned int node_queue[NODE_COUNT];
-unsigned int node_parent[NODE_COUNT];
+// choosing 17 here because 8x8, but have to add one cause of
+// the centre that the unit starts from
+#define MOVE_WINDOW_WIDTH 17
+#define MOVE_WINDOW_HEIGHT 17
 
-vector_u8b node_pos[NODE_COUNT];
-unsigned char node_valid[NODE_COUNT];
-unsigned char node_local_x[NODE_COUNT];
-unsigned char node_local_y[NODE_COUNT];
+#define NODE_COUNT (MOVE_WINDOW_WIDTH * MOVE_WINDOW_HEIGHT)
 
-vector_u8b current_reachable_tiles[NODE_COUNT];
+#define MAX_REACHABLE_TILES (2 * UNIT_MOVE_LIMIT * UNIT_MOVE_LIMIT + 2 * UNIT_MOVE_LIMIT + 1)
+
+#define TILE_UNVISITED 255
+#define TILE_OFF_MAP   254
+
+static unsigned char node_distance_map[NODE_COUNT];
+
+// this is basically just the unit's position. The centre of the movement window, which will always be the unit's position.
+static vector_u8b window_origin;
+
+vector_u8b current_reachable_tiles[MAX_REACHABLE_TILES];
 unsigned char current_reachable_tiles_count;
 
-vector_u8b target_movement_path[NODE_COUNT];
+vector_u8b target_movement_path[UNIT_MOVE_LIMIT + 1];
 unsigned char target_movement_path_length;
 
-#pragma code-name (push, "PROG1")
-void calculate_reachable_tiles(unsigned char map_id, Unit *target_unit, Unit *unit_array){
-    unsigned int i;
-    unsigned int queue_front, queue_back, start_node;
-    unsigned char local_x, local_y;
-    int map_x, map_y;
-    unsigned char movement_range = target_unit->unitStats.movementRange;
+/* Map position of a node index, computed on the fly. */
+static int node_map_x(unsigned int n) {
+    return (int) window_origin.x + (int)(n % MOVE_WINDOW_WIDTH) - UNIT_MOVE_LIMIT;
+}
 
+static int node_map_y(unsigned int n) {
+    return (int) window_origin.y + (int)(n / MOVE_WINDOW_WIDTH) - UNIT_MOVE_LIMIT;
+}
+
+static vector_u8b node_to_pos(unsigned int n) {
+    vector_u8b position;
+    position.x = (unsigned char) node_map_x(n);
+    position.y = (unsigned char) node_map_y(n);
+    return position;
+}
+
+#pragma code-name (push, "PROG1")
+static void try_expanding_range(unsigned int target_node, unsigned char next_distance, unsigned char unit_team_id, unsigned char map_id, Unit *unit_array) {
+    vector_u8b position;
+    unsigned char unit_on_tile_id;
+
+    if (node_distance_map[target_node] != TILE_UNVISITED) {
+        // not a reachable tile, don't add the tile
+        return;
+    }
+
+    position = node_to_pos(target_node);
+    unit_on_tile_id = is_unit_on_tile(position, unit_array);
+
+    if (unit_on_tile_id != 0 && unit_on_tile_id != unit_team_id) {
+        // an enemy is here, so don't add the tile
+        return;
+    }
+
+    if (!get_tile_is_passable(get_tile_from_point(map_id, position))) {
+        return;
+    }
+
+    node_distance_map[target_node] = next_distance;
+    current_reachable_tiles[current_reachable_tiles_count++] = position;
+}
+
+static void expand_from(unsigned int current_node, unsigned char next_distance,
+                        unsigned char unit_team_id, unsigned char map_id, Unit *unit_array) {
+    unsigned int x = current_node % MOVE_WINDOW_WIDTH;
+    unsigned int y = current_node / MOVE_WINDOW_WIDTH;
+
+    if (x > 0) {
+        try_expanding_range(current_node - 1, next_distance, unit_team_id, map_id, unit_array);
+    }
+    if (x + 1 < MOVE_WINDOW_WIDTH) {
+        try_expanding_range(current_node + 1, next_distance, unit_team_id, map_id, unit_array);
+    }
+    if (y > 0) {
+        try_expanding_range(current_node - MOVE_WINDOW_WIDTH, next_distance, unit_team_id, map_id, unit_array);
+    }
+    if (y + 1 < MOVE_WINDOW_HEIGHT) {
+        try_expanding_range(current_node + MOVE_WINDOW_WIDTH, next_distance, unit_team_id, map_id, unit_array);
+    }
+}
+
+static unsigned char is_node_on_map(unsigned int node) {
+    int x = node_map_x(node), y = node_map_y(node);
+    
+    return x >= 0 && x < MAP_WIDTH 
+        && y >= 0 && y < MAP_HEIGHT;
+}
+
+void calculate_reachable_tiles(unsigned char map_id, Unit *target_unit, Unit *unit_array) {
+    unsigned int i;
+    unsigned int start_node = UNIT_MOVE_LIMIT + UNIT_MOVE_LIMIT * MOVE_WINDOW_WIDTH;
+    unsigned char distance;
+    unsigned char movement_range;
+    unsigned char tiles_before;
+    
+    movement_range = target_unit->unitStats.movementRange;
     if (movement_range > UNIT_MOVE_LIMIT) {
         movement_range = UNIT_MOVE_LIMIT;
     }
 
+    window_origin = target_unit->tile_position;
     current_reachable_tiles_count = 0;
 
+    // go through each tile and mark them as unvisited (ready to compute!) or ineligible due to being out of the map.
     for (i = 0; i < NODE_COUNT; ++i) {
-        local_x = (unsigned char)(i % MOVE_WINDOW_WIDTH);
-        local_y = (unsigned char)(i / MOVE_WINDOW_WIDTH);
-
-        node_local_x[i] = local_x;
-        node_local_y[i] = local_y;
-        node_valid[i] = 0;
-        node_distance[i] = UNVISITED_TILE_ID;
-        node_parent[i] = NO_PARENT;
-
-        map_x = (int)target_unit->tile_position.x + local_x - UNIT_MOVE_LIMIT;
-        map_y = (int)target_unit->tile_position.y + local_y - UNIT_MOVE_LIMIT;
-
-        if (map_x >= 0 && map_x < MAP_WIDTH &&
-            map_y >= 0 && map_y < MAP_HEIGHT) {
-            node_valid[i] = 1;
-            node_pos[i].x = (unsigned char)map_x;
-            node_pos[i].y = (unsigned char)map_y;
+        if (is_node_on_map(i)) {
+            node_distance_map[i] = TILE_UNVISITED;
+        } else {
+            node_distance_map[i] = TILE_OFF_MAP;
         }
     }
 
-    start_node = UNIT_MOVE_LIMIT + UNIT_MOVE_LIMIT * MOVE_WINDOW_WIDTH;
-
-    /* Reject an out-of-map starting position. */
-    if (!node_valid[start_node]) {
+    // make sure the starting position is within the map. Shouldn't ever happen, but do it anyways
+    if (node_distance_map[start_node] == TILE_OFF_MAP) {
         return;
     }
 
-    queue_front = 0;
-    queue_back = 0;
+    node_distance_map[start_node] = 0;
+    current_reachable_tiles[current_reachable_tiles_count++] = window_origin;
 
-    node_distance[start_node] = 0;
-    node_parent[start_node] = NO_PARENT;
-    node_queue[queue_back++] = start_node;
+    for (distance = 0; distance < movement_range; ++distance) {
+        tiles_before = current_reachable_tiles_count;
 
-    current_reachable_tiles[current_reachable_tiles_count++] = node_pos[start_node];
-
-    while (queue_front < queue_back) {
-        unsigned int node;
-        unsigned int next_distance;
-        unsigned int x, y;
-        unsigned char direction;
-
-        node = node_queue[queue_front++];
-        next_distance = (unsigned int) node_distance[node] + 1;
-
-        if (next_distance > movement_range) {
-            continue;
+        for (i = 0; i < NODE_COUNT; ++i) {
+            if (node_distance_map[i] == distance) {
+                expand_from(i, distance + 1, target_unit->unit_team_id + 1, map_id, unit_array);
+            }
         }
 
-        x = node_local_x[node];
-        y = node_local_y[node];
-
-        for (direction = 0; direction < 4; ++direction) {
-            unsigned int next_node;
-            unsigned char unit_on_tile_team_id;
-
-            if (direction == 0) {
-                if (x == 0){
-                    continue;
-                }
-                next_node = node - 1;
-            } 
-            else if (direction == 1) {
-                if (x + 1 >= MOVE_WINDOW_WIDTH){
-                    continue;
-                }
-                next_node = node + 1;
-            } 
-            else if (direction == 2) {
-                if (y == 0){
-                    continue;
-                }
-                next_node = node - MOVE_WINDOW_WIDTH;
-            } 
-            else {
-                if (y + 1 >= MOVE_WINDOW_HEIGHT){
-                    continue;
-                }
-                next_node = node + MOVE_WINDOW_WIDTH;
-            }
-
-            if (!node_valid[next_node] ||
-                node_distance[next_node] != UNVISITED_TILE_ID) {
-                continue;
-            }
-
-            unit_on_tile_team_id = is_unit_on_tile(node_pos[next_node], unit_array);
-            if (unit_on_tile_team_id != 0){
-                // unit is on this tile
-                if(unit_on_tile_team_id != target_unit->unit_team_id + 1) { // add 1 because its 0-based
-                    // an enemy is occupying this tile, so don't add it to the queue
-                    continue;
-                }
-            }
-
-            if (!get_tile_is_passable(get_tile_from_point(map_id, node_pos[next_node]))) {
-                continue;
-            }
-
-            node_distance[next_node] = (unsigned char)next_distance;
-            node_parent[next_node] = node;
-            node_queue[queue_back++] = next_node;
-
-            current_reachable_tiles[current_reachable_tiles_count++] = node_pos[next_node];
+        if (current_reachable_tiles_count == tiles_before) {
+            break;
         }
     }
 }
 #pragma code-name (pop)
 
-
 #pragma code-name (push, "PROG1")
-static unsigned int get_node_at_position(vector_u8b position) {
-    unsigned int i;
+static unsigned int find_previous_node(unsigned int node, unsigned char want_d) {
+    unsigned int x = node % MOVE_WINDOW_WIDTH;
+    unsigned int y = node / MOVE_WINDOW_WIDTH;
 
-    for (i = 0; i < NODE_COUNT; ++i) {
-        if (node_valid[i] &&
-            node_pos[i].x == position.x &&
-            node_pos[i].y == position.y) {
-            return i;
-        }
-    }
+    if (x > 0 && node_distance_map[node - 1] == want_d)
+        return node - 1;
+    if (x + 1 < MOVE_WINDOW_WIDTH && node_distance_map[node + 1] == want_d)
+        return node + 1;
+    if (y > 0 && node_distance_map[node - MOVE_WINDOW_WIDTH] == want_d)
+        return node - MOVE_WINDOW_WIDTH;
 
-    return NO_PARENT;
+    return node + MOVE_WINDOW_WIDTH;
 }
-#pragma code-name (pop)
 
-#pragma code-name (push, "PROG1")
 void calculate_unit_path_to_tile(Unit *unit, vector_u8b destination){
-    unsigned int node;
-    unsigned int length = 0;
-    unsigned int i;
+    int current_window_x, current_window_y;
+    unsigned int current_node, i;
+    unsigned char current_node_distance;
 
+    __asm__("SEI");
+
+    PROFILER_START(1);
+    current_window_x = (int) destination.x - (int) window_origin.x + UNIT_MOVE_LIMIT;
+    current_window_y = (int) destination.y - (int) window_origin.y + UNIT_MOVE_LIMIT;
     target_movement_path_length = 0;
 
-    node = get_node_at_position(destination);
-
-    if (node == NO_PARENT || node_distance[node] == UNVISITED_TILE_ID) {
+    if (current_window_x < 0 || current_window_x >= MOVE_WINDOW_WIDTH || current_window_y < 0 || current_window_y >= MOVE_WINDOW_HEIGHT) {
         return;
     }
 
-    while (node != NO_PARENT) {
-        ++length;
-        node = node_parent[node];
+    current_node = (unsigned int) current_window_y * MOVE_WINDOW_WIDTH + (unsigned int) current_window_x;
+    current_node_distance = node_distance_map[current_node];
+
+    for (i = current_node_distance; i > 0; --i) {
+        target_movement_path[i] = node_to_pos(current_node);
+        current_node = find_previous_node(current_node, (unsigned char)(i - 1));
     }
 
-    if (length > NODE_COUNT || length > (unsigned int)unit->unitStats.movementRange + 1) {
-        return;
-    }
-
-    node = get_node_at_position(destination);
-
-    for (i = length; i > 0; --i) {
-        target_movement_path[i - 1] = node_pos[node];
-        node = node_parent[node];
-    }
-
-    target_movement_path_length = (unsigned char) length;
+    // the last node that is reached should the start tile
+    target_movement_path[0] = node_to_pos(current_node);
+    target_movement_path_length = current_node_distance + 1;
+    PROFILER_END(1);
+    __asm__("CLI");
 }
 #pragma code-name (pop)
 
