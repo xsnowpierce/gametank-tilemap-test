@@ -90,7 +90,7 @@ static void private_init(){
     }
 
     current_footstep_tick_value = 0;
-    calculate_unit_path_to_tile(currentSelectedUnit, target_tile_position);
+    calculate_unit_path_to_tile(target_tile_position);
 
     if (target_movement_path_length == 0) {
         progress_to_unit_order_menu();

@@ -7,10 +7,10 @@
 
 #include "../units.h"
 
-void redraw_tile_in_sram(vector_u8b tile_position, unsigned char target_quadrant){
+void redraw_tile_in_sram(vector_u8b tile_position, unsigned char target_map_id, unsigned char target_quadrant){
     push_rom_bank();
     change_rom_bank(BANK_PROG0);
-    redraw_tile(tile_position.x, tile_position.y, target_quadrant);
+    redraw_tile(tile_position.x, tile_position.y, target_map_id, target_quadrant);
     pop_rom_bank();
 }
 

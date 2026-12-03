@@ -46,7 +46,7 @@ void initialize_state_unit_summary_menu(){
     // replace the tile the unit is on in sram with the blank tile
     // because we are going to draw it as an actual sprite (not linked to tilemap) 
     // since its selected now.
-    redraw_tile_in_sram(currentSelectedUnit->tile_position, 
+    redraw_tile_in_sram(currentSelectedUnit->tile_position, current_map_id,
         currentSelectedUnit->currentQuadrant);
 }
 

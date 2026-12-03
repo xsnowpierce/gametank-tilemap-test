@@ -41,7 +41,7 @@ void do_ram_loading(){
 }
 
 void game_load_map(unsigned char map_id){
-    unsigned char i, size;
+    unsigned char i;
     current_map_id = map_id;
     load_map_id(map_id);
 
