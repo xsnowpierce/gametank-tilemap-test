@@ -40,14 +40,14 @@ signed char current_footstep_tick_value;
 
 void initialize_state_unit_moving_to_tile(){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     private_init();
     pop_rom_bank();
 }
 
 void update_state_unit_moving_to_tile(){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     private_update();
     pop_rom_bank();
 }
@@ -56,7 +56,7 @@ void draw_state_unit_moving_to_tile(){
     vector_u8b drawing_position;
 
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     drawing_position = calculate_drawing_position();
     pop_rom_bank();
     
@@ -68,7 +68,7 @@ void queue_draw_state_unit_moving_to_tile(){
 
 }
 
-#pragma code-name (push, "PROG1")
+#pragma code-name (push, "PROG0")
 static void private_init(){
     target_tile_position.x = cursor_tile_position_x;
     target_tile_position.y = cursor_tile_position_y;

@@ -1,13 +1,13 @@
 {
     "title" : "My GameTank Game",
     "romname" : "game.gtr",
-    "progbanks" : 2,
+    "progbanks" : 1,
     "modules" : [
         "PERSIST",
         "RANDOM",
         "BITTEXT",
         "DRAWQUEUE",
         "AUDIO_DEFAULT_FM_FIRMWARE",
-        "SDK_TRACKER_FM_BACKEND"
+        "LEGACY_MIDI_FM_BACKEND"
     ]
 }

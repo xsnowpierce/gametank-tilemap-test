@@ -41,7 +41,7 @@ static vector_u8b node_to_pos(unsigned int n) {
     return position;
 }
 
-#pragma code-name (push, "PROG1")
+#pragma code-name (push, "PROG0")
 static void try_expanding_range(unsigned int target_node, unsigned char next_distance, unsigned char unit_team_id, unsigned char map_id, Unit *unit_array) {
     vector_u8b position;
     unsigned char unit_on_tile_id;
@@ -139,7 +139,7 @@ void calculate_reachable_tiles(unsigned char map_id, Unit *target_unit, Unit *un
 }
 #pragma code-name (pop)
 
-#pragma code-name (push, "PROG1")
+#pragma code-name (push, "PROG0")
 static unsigned int find_previous_node(unsigned int current_node, unsigned char target_distance) {
     unsigned int x = current_node % MOVE_WINDOW_WIDTH, y = current_node / MOVE_WINDOW_WIDTH;
 

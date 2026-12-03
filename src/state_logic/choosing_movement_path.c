@@ -22,7 +22,7 @@ static unsigned char current_animation_frame = 0;
 
 void initialize_state_choosing_movement_path(){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
 
     calculate_reachable_tiles(current_map_id, currentSelectedUnit, unit_array);
     //unit_reachable_tiles_count = get_unit_reachable_tiles(current_map_id, currentSelectedUnit->tile_position, currentSelectedUnit->unitStats.movementRange, &unit_reachable_tiles);

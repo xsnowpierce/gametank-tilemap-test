@@ -20,7 +20,7 @@
 
 #include "../sprite_atlas/ui_spritesheet_atlas.h"
 
-#pragma code-name (push, "PROG1")
+#pragma code-name (push, "PROG0")
 
 typedef enum {
     ROOT_MENU, ITEM_OPTIONS_EQUIP, ITEM_OPTIONS_USABLE
@@ -299,7 +299,7 @@ static void private_update_state(){
 
 void initialize_state_item_menu(){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     private_initialize();
     pop_rom_bank();
 }
@@ -308,7 +308,7 @@ void update_state_item_menu(){
     update_unit_flickering();
 
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
 
     private_update_state();
     
@@ -317,14 +317,14 @@ void update_state_item_menu(){
 
 void queue_draw_state_item_menu(){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     private_queue_draw_to_screen();
     pop_rom_bank();
 }
 
 void draw_state_item_menu(){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     draw_unit();
     pop_rom_bank();
 }

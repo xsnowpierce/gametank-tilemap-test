@@ -62,7 +62,7 @@ void game_load_map(unsigned char map_id){
     }
 
     draw_unit_sprites_into_sram(unit_array, MAX_UNIT_COUNT);
-    //play_song(&ASSET__sfx__giselle_mid, REPEAT_LOOP);
+    //play_song(&ASSET__sfx__giselle_mid_ptr, ASSET__sfx__giselle_mid_bank, REPEAT_LOOP);
 }
 
 void change_game_state(enum GAME_STATE targetState){

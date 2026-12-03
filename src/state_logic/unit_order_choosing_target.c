@@ -14,7 +14,7 @@ Unit *resultingTargettedUnit;
 vector_u8b targettable_tiles[MAX_TARGET_COUNT];
 unsigned char current_targettable_tile_count;
 
-#pragma code-name (push, "PROG1")
+#pragma code-name (push, "PROG0")
 /*
 This function will fill the "targettable_tiles" array with tiles that have units that can be targetted on them.
 */
@@ -87,35 +87,35 @@ static void private_queue_draw(){
 
 void create_targetting_parameters(enum TARGET_TYPE targetType, unsigned char targetRange, enum GAME_STATE return_to_game_state){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     private_create_targetting_parameters(targetType, targetRange, return_to_game_state);
     pop_rom_bank();
 }
 
 void initialize_state_choosing_target(){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     
     pop_rom_bank();
 }
 
 void update_state_choosing_target(){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     private_update();
     pop_rom_bank();
 }
 
 void queue_draw_state_choosing_target(){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     private_queue_draw();
     pop_rom_bank();
 }
 
 void draw_state_choosing_target(){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     
     pop_rom_bank();
 }

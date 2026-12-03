@@ -39,7 +39,7 @@ static void cancel_selecting_unit();
 void initialize_state_unit_summary_menu(){
 
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     print_unit_information_into_gram();
     pop_rom_bank();
 
@@ -87,7 +87,7 @@ void draw_state_unit_summary_menu(){
     }
 }
 
-#pragma code-name (push, "PROG1")
+#pragma code-name (push, "PROG0")
 
 static void print_unit_information_into_gram(){
     char i;
@@ -139,7 +139,7 @@ static void private_draw_unit_information(){
 
 static void draw_unit_information(){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     private_draw_unit_information();
     pop_rom_bank();
 }

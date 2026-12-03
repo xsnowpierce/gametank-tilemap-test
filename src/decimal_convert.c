@@ -1,6 +1,6 @@
 #include "decimal_convert.h"
 
-#pragma rodata-name (push, "PROG1")
+#pragma rodata-name (push, "PROG0")
 static const unsigned char tens_digit[256] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1,
     1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3,
@@ -40,7 +40,7 @@ static const unsigned char ones_digit[256] = {
 };
 #pragma rodata-name (pop)
 
-#pragma code-name (push, "PROG1")
+#pragma code-name (push, "PROG0")
 char* get_decimal_string_from_num_with_zeroes(unsigned char num){
     static char s[2];
 

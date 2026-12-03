@@ -55,26 +55,26 @@ void initialize_state_unit_order_menu(){
 
 void update_state_unit_order_menu(){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     private_update();
     pop_rom_bank();
 }
 
 void queue_draw_state_unit_order_menu(){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     draw_order_ui();
     pop_rom_bank();
 }
 
 void draw_state_unit_order_menu(){
     push_rom_bank();
-    change_rom_bank(BANK_PROG1);
+    change_rom_bank(BANK_PROG0);
     draw_unit();
     pop_rom_bank();
 }
 
-#pragma code-name (push, "PROG1")
+#pragma code-name (push, "PROG0")
 static void private_update(){
     update_unit_flickering();
     //update_map_sprite_animation();
@@ -87,7 +87,7 @@ static void private_update(){
 
     if(player1_new_buttons & INPUT_MASK_UP || player1_new_buttons & INPUT_MASK_DOWN){
         push_rom_bank();
-        change_rom_bank(BANK_PROG1);
+        change_rom_bank(BANK_PROG0);
         player_moved_menu_cursor();
         pop_rom_bank();
         return;
@@ -95,7 +95,7 @@ static void private_update(){
 
     if(player1_new_buttons & INPUT_MASK_A){
         push_rom_bank();
-        change_rom_bank(BANK_PROG1);
+        change_rom_bank(BANK_PROG0);
         player_selected_menu_item();
         pop_rom_bank();
         return;
