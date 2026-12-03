@@ -202,15 +202,15 @@ static void try_press_on_item(){
 }
 
 static void player_use_item(){
-    const Item *target_item_data = &ITEM_DATABASE[currentSelectedUnit->inventory.slots[menu_cursor_selecting_index]];
-
+    const Item *target_item_data = &ITEM_DATABASE[currentSelectedUnit->inventory.slots[banked_cursor_selecting_index]];
+    
     // todo add item activity here
     switch(target_item_data->type){
         case ITEM_EMPTY:
             menu_cursor_selecting_index = banked_cursor_selecting_index;
             banked_cursor_selecting_index = 0;
             current_selection_spot = ROOT_MENU;
-            return;
+            break;
         
         case ITEM_WEAPON:
             if(currentSelectedUnit->equipped_inventory_slot == banked_cursor_selecting_index){
@@ -223,14 +223,14 @@ static void player_use_item(){
             menu_cursor_selecting_index = banked_cursor_selecting_index;
             banked_cursor_selecting_index = 0;
             current_selection_spot = ROOT_MENU;
-            return;
+            break;
         
         case ITEM_POTION:
             // we will then enter into a healing mode, able to choose anyone in a 1 tile radius of the user
             // and the user theirself
-            create_targetting_parameters(TARGET_FRIENDLY_AND_SELF, target_item_data->target_range, UNIT_ORDER_MENU_ITEM_MENU);
+            create_targetting_parameters(TARGET_FRIENDLY_AND_SELF, temporary_unit_tile_position, target_item_data->target_range, UNIT_ORDER_MENU_ITEM_MENU);
             change_game_state(UNIT_ORDER_CHOOSING_TARGET);
-            return;
+            break;
     }
 }
 
