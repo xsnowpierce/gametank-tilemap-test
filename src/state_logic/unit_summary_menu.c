@@ -2,7 +2,8 @@
 
 #include "../gt/gfx/draw_direct.h"
 #include "../gt/gfx/draw_queue.h"
-#include "../units.h"
+#include "../unit/unit_drawing.h"
+//#include "../unit/unit_defs.h"
 #include "game_state.h"
 #include "../cursor.h"
 #include "../gt/feature/bittext/bittext.h"
@@ -92,7 +93,7 @@ void draw_state_unit_summary_menu(){
 static void print_unit_information_into_gram(){
     char i;
     char* current_health_string = get_decimal_string_from_num_with_zeroes(currentSelectedUnit->currentHealthPoints);
-    char* max_health_string = get_decimal_string_from_num_with_zeroes(get_unit_max_health_value(&currentSelectedUnit->unitStats));
+    char* max_health_string = get_decimal_string_from_num_with_zeroes(get_unit_max_health_value(&currentSelectedUnit->unitDef->unitStats));
 
     // now draw onto this somehow
     direct_prepare_sprite_ram_array_mode(TEXT_BANK);
@@ -103,7 +104,7 @@ static void print_unit_information_into_gram(){
     bittext_write_str("      ");
     bittext_set_x(0);
     //bittext_set_y(0);
-    bittext_write_str(currentSelectedUnit->unitName);
+    bittext_write_str(currentSelectedUnit->unitDef->unitName);
 
     // draw the job name
     bittext_set_x(0);
@@ -111,7 +112,7 @@ static void print_unit_information_into_gram(){
     bittext_write_str("         ");
     bittext_set_x(0);
     //bittext_set_y(8);
-    bittext_write_str(get_job_name(currentSelectedUnit->unitJob));
+    bittext_write_str(get_job_name(currentSelectedUnit->unitDef->unitJob));
 
     // draw the health
     bittext_set_x(0);

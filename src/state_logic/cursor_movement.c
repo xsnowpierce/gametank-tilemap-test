@@ -2,7 +2,6 @@
 
 #include "../cursor.h"
 #include "game_state.h"
-#include "../units.h"
 #include "../camera.h"
 #include "../gt/input.h"
 #include "../map/map_sprite_animation.h"
@@ -21,7 +20,7 @@ void update_state_cursor_movement(){
 
         for(i = 0; i < MAX_UNIT_COUNT; ++i){
             if(unit_array[i].tile_position.x == cursor_tile_position_x && unit_array[i].tile_position.y == cursor_tile_position_y){
-                if(unit_array[i].unitJob != NULL && unit_array[i].has_finished_turn == 0){
+                if(unit_array[i].unitDef->unitJob != NULL && unit_array[i].has_finished_turn == 0){
                     currentSelectedUnit = &unit_array[i];
                     starting_cursor_position.x = cursor_tile_position_x;
                     starting_cursor_position.y = cursor_tile_position_y;

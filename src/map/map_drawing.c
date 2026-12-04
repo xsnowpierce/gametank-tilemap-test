@@ -2,9 +2,6 @@
 #include "../camera.h"
 #include "../gen/assets/tileset.h"
 #include "../gt/gfx/draw_direct.h"
-#include "../gt/gfx/gfx_sys.h"
-#include "../gt/gfx/sprites.h"
-#include "../gt/gfx/draw_queue.h"
 #include "map_data.h"
 #include "../gt/banking.h"
 #include "../gen/bank_nums.h"
@@ -15,12 +12,10 @@ void load_drawing();
 void draw_tile_into_gram(unsigned char tile_x, unsigned char tile_y, unsigned char tile_id, unsigned char target_bank);
 void draw();
 
-#define TILE_SIZE 8
+
 #define GRAM_BANK_WIDTH 128
 #define TILES_PER_ROW (GRAM_BANK_WIDTH / TILE_SIZE)
 #define MAP_RAM_BANK 7
-#define MAP_WIDTH 32
-#define MAP_HEIGHT 32
 
 SpriteSlot currentTileset;
 

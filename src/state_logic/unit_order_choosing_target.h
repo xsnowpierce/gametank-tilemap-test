@@ -7,7 +7,11 @@
 // we should also be able to give a range to target from.
 // somehow, the reason for opening the target menu should be stored so that we can return to the calling point after a target is chosen.
 
-#include "game_state.h"
+//#include "game_state.h"
+#include "../vector.h"
+
+typedef struct Unit Unit;
+
 enum TARGET_TYPE {
     TARGET_ENEMIES, TARGET_FRIENDLY, TARGET_FRIENDLY_AND_SELF, TARGET_ANY
 };
@@ -17,9 +21,10 @@ enum TARGETTING_RESULT {
 };
 
 
-void create_targetting_parameters(enum TARGET_TYPE targetType, vector_u8b unit_position, unsigned char targetRange, enum GAME_STATE from_game_state);
+void create_targetting_parameters(enum TARGET_TYPE targetType, vector_u8b unit_position, unsigned char targetRange, unsigned char from_game_state);
 
 extern enum TARGETTING_RESULT target_result;
+
 extern Unit *resultingTargettedUnit;
 
 void initialize_state_choosing_target();

@@ -1,29 +1,16 @@
-#include "gen/assets/player.h"
 #include "gt/gfx/draw_queue.h"
-#include "gt/gfx/gfx_sys.h"
-#include "gt/gfx/sprites.h"
 #include "gt/input.h"
-
-#include "ui_defs.h"
 
 #include "gt/audio/music.h"
 #include "gt/audio/audio_coprocessor.h"
 
 #include "state_logic/game_state.h"
 
-SpriteSlot playerSpriteSlot;
 
 void start_game(){
     init_audio_coprocessor();
     init_music();
     init_graphics();
-    
-    clear_spritebank(TEXT_BANK);
-    playerSpriteSlot = allocate_sprite(&ASSET__player__player_bmp_load_list);
-
-    // hard coding the bank position so no weird stuff happens
-    //initialize_cursor(SPRITE_BANK_POSITION);
-    //set_unit_spriteBank(SPRITE_BANK_POSITION);
     
     do_ram_loading();
 

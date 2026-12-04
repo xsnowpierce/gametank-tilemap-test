@@ -3,9 +3,6 @@
 
 #include "../vector.h"
 
-
-
-
 #define MAX_REACHABLE_TILES (2 * UNIT_MOVE_LIMIT * UNIT_MOVE_LIMIT + 2 * UNIT_MOVE_LIMIT + 1)
 #define UNIT_MOVE_LIMIT 8
 

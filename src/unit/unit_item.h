@@ -1,8 +1,6 @@
 #ifndef UNIT_ITEM_H
 #define UNIT_ITEM_H
 
-#define UNIT_INVENTORY_SIZE 5
-
 // The type of item it is. This will determine how the item will be handled by the program.
 typedef enum {
     ITEM_EMPTY,
@@ -24,10 +22,6 @@ typedef struct Item {
     // potion values
     int healing;
 } Item;
-
-typedef struct Inventory {
-    unsigned char slots[UNIT_INVENTORY_SIZE];
-} Inventory;
 
 typedef enum {
     ITEM_ID_EMPTY, // Leave this first

@@ -1,15 +1,15 @@
 #include "unit_order_menu_item_menu.h"
 
-#include "../unit_item.h"
+#include "../unit/unit_item.h"
 #include "game_state.h"
 #include "../gt/gfx/draw_direct.h"
 #include "../gt/gfx/draw_queue.h"
+#include "../unit/unit_drawing.h"
 #include "../gt/feature/bittext/bittext.h"
 #include "../ui_defs.h"
 #include "unit_selected_flicker.h"
 #include "../map/map_sprite_animation.h"
 #include "../gt/input.h"
-#include "../unit_item.h"
 #include "unit_order_choosing_target.h"
 
 #include "../gt/banking.h"

@@ -4,7 +4,7 @@
 #include "../vector.h"
 #include "../gt/gfx/sprites.h"
 #include "../map/map_defs.h"
-#include "../units.h"
+#include "../unit/unit_defs.h"
 
 #define WALKING_SPRITE_ANIMATION_FRAME_LENGTH 20
 
@@ -20,6 +20,7 @@ extern unsigned char current_map_id;
 extern Unit unit_array[MAX_UNIT_COUNT];
 extern Unit *currentSelectedUnit;
 extern SpriteSlot uiSpriteSlot;
+extern SpriteSlot playerSpriteSlot;
 
 //////////// STATE VARIABLE HOLDERS
 

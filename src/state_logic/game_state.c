@@ -1,6 +1,8 @@
 #include "game_state.h"
 
+#include "../cursor.h"
 #include "cursor_movement.h"
+
 #include "unit_summary_menu.h"
 #include "choosing_movement_path.h"
 #include "unit_moving_to_tile.h"
@@ -10,15 +12,22 @@
 
 #include "../gen/assets/ui.h"
 #include "../gen/assets/textbox.h"
-#include "../map/map_drawing.h"
-#include "../map/unit_data.h"
-#include "../cursor.h"
+#include "../gen/assets/player.h"
+
+
+#include "../unit/unit_map_data.h"
+
 #include <string.h>
 
+#include "../map/map_drawing.h"
+#include "../unit/unit_drawing.h"
 #include "unit_selected_flicker.h"
 
 #include "../gt/audio/music.h"
-#include "../gen/assets/sfx.h"
+
+#include "../ui_defs.h"
+#include "../unit/unit_defs.h"
+
 
 #include "../gt/banking.h"
 #include "../gen/bank_nums.h"
@@ -30,14 +39,18 @@ Unit unit_array[MAX_UNIT_COUNT];
 SpriteSlot uiSpriteSlot;
 SpriteSlot textboxSpriteSlot;
 Unit *currentSelectedUnit;
+SpriteSlot playerSpriteSlot;
 
 // state variable holders
 vector_u8b temporary_unit_tile_position;
 vector_u8b starting_cursor_position;
 
 void do_ram_loading(){
+    playerSpriteSlot = allocate_sprite(&ASSET__player__player_bmp_load_list);
+
     uiSpriteSlot = allocate_sprite(&ASSET__ui__uitilesheet_bmp_load_list);
     textboxSpriteSlot = allocate_sprite(&ASSET__textbox__textbox_bmp_load_list);
+    clear_spritebank(TEXT_BANK);
 }
 
 void game_load_map(unsigned char map_id){
@@ -52,11 +65,11 @@ void game_load_map(unsigned char map_id){
     pop_rom_bank();
 
     for(i = 0; i < MAX_UNIT_COUNT; ++i){
-        if(unit_array[i].unitJob != 0){
+        if(unit_array[i].unitDef->unitJob != 0){
             // unit exists
             if(unit_array[i].currentHealthPoints == 255){
                 // unit has infinite hp, set it to the max value
-                unit_array[i].currentHealthPoints = get_unit_max_health_value(&unit_array[i].unitStats);
+                unit_array[i].currentHealthPoints = get_unit_max_health_value(&unit_array[i].unitDef->unitStats);
             }
         }
     }

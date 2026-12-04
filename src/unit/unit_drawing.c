@@ -1,12 +1,12 @@
-#include "units.h"
-#include "gt/banking.h"
-#include "gt/gfx/draw_direct.h"
-#include "gt/gfx/draw_queue.h"
-#include "camera.h"
-#include "gt/gfx/gfx_sys.h"
-#include "vector.h"
+#include "unit_drawing.h"
 
-#include "gen/bank_nums.h"
+#include "../gt/gfx/gfx_sys.h"
+#include "../gt/gfx/draw_direct.h"
+#include "../gt/gfx/draw_queue.h"
+#include "../camera.h"
+
+#include "../gt/banking.h"
+#include "../gen/bank_nums.h"
 
 #define TILE_SIZE 8
 #define TILES_ON_SCREEN 16
@@ -23,7 +23,7 @@ void draw_unit_sprites_into_sram(Unit *unit_array, unsigned char array_size){
     for(i = 0; i < array_size; ++i){
         unit = &unit_array[i];
 
-        if(unit->unitJob == NULL){
+        if(unit->unitDef->unitJob == NULL){
             continue;
         }
 
@@ -42,7 +42,7 @@ void private_draw_unit_into_sram(Unit *unit){
     unsigned int target_x = unit->tile_position.x << 3, target_y = unit->tile_position.y << 3;
 
 
-    spritePosition = get_unit_sprite_point(unit->unitJob, unit->unit_team_id);
+    spritePosition = get_unit_sprite_point(unit->unitDef->unitJob, unit->unit_team_id);
 
     if(unit->tile_position.x < 16 && unit->tile_position.y < 16){
         unit->currentQuadrant = QUADRANT_3;
@@ -146,12 +146,12 @@ void direct_draw_unit(Unit *unit, unsigned char spriteFrame){
     vector_u8b spritePosition;
     unsigned char animationOffset = 0;
 
-    if (unit->unitJob == NULL)
+    if (unit->unitDef->unitJob == NULL)
         return;
 
     animationOffset = spriteFrame << 3;
 
-    spritePosition = get_unit_sprite_point(unit->unitJob, unit->unit_team_id);
+    spritePosition = get_unit_sprite_point(unit->unitDef->unitJob, unit->unit_team_id);
     direct_prepare_sprite_mode(spriteSheetBank);
     DIRECT_DRAW_SPRITE((unit->tile_position.x << 3) - camera_x, (unit->tile_position.y << 3) - camera_y, 
         TILE_SIZE, TILE_SIZE, spritePosition.x + animationOffset, spritePosition.y);
@@ -161,58 +161,13 @@ void direct_draw_unit_at_position(Unit *unit, unsigned char spriteFrame, vector_
     vector_u8b spritePosition;
     unsigned char animationOffset = 0;
 
-    if (unit->unitJob == NULL)
+    if (unit->unitDef->unitJob == NULL)
         return;
 
     animationOffset = spriteFrame << 3;
 
-    spritePosition = get_unit_sprite_point(unit->unitJob, unit->unit_team_id);
+    spritePosition = get_unit_sprite_point(unit->unitDef->unitJob, unit->unit_team_id);
     direct_prepare_sprite_mode(spriteSheetBank);
     DIRECT_DRAW_SPRITE(position.x - camera_x, position.y - camera_y, 
         TILE_SIZE, TILE_SIZE, spritePosition.x + animationOffset, spritePosition.y);
-}
-
-vector_u8b get_unit_sprite_point(enum UNIT_JOB type, unsigned char team_id){
-    vector_u8b return_vector;
-
-    switch(type){
-        case KNIGHT:
-            return_vector.x = 0;
-            return_vector.y = 0;
-            break;
-
-        case PRIEST:
-            return_vector.x = 0;
-            return_vector.y = 8;
-            break;
-        
-        case WIZARD:
-            return_vector.x = 0;
-            return_vector.y = 16;
-            break;
-
-        default:
-            return_vector.x = 0;
-            return_vector.y = 0;
-            break;
-    }
-
-    if(team_id == 1){
-        return_vector.x += 64;
-    }
-
-    return return_vector;
-}
-
-char* get_job_name(enum UNIT_JOB job){
-    switch(job){
-        case KNIGHT:
-            return "Knight";
-        case PRIEST:
-            return "Priest";
-        case WIZARD:
-            return "Wizard";
-        default:
-            return "NULL";
-    }
 }

@@ -5,7 +5,7 @@
 #include "../gt/banking.h"
 #include "../gen/bank_nums.h"
 
-#include "../units.h"
+#include "../unit/unit_drawing.h"
 
 void redraw_tile_in_sram(vector_u8b tile_position, unsigned char target_map_id, unsigned char target_quadrant){
     push_rom_bank();

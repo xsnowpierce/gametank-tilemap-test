@@ -1,9 +1,9 @@
 #include "unit_moving_to_tile.h"
 
-#include "../gt/gfx/draw_queue.h"
 #include "game_state.h"
 #include "../cursor.h"
 #include "../map/map_moving.h"
+#include "../unit/unit_drawing.h"
 
 #include "../gt/banking.h"
 #include "../gen/bank_nums.h"

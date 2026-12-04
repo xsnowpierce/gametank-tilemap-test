@@ -1,6 +1,6 @@
 #include "map_moving.h"
 #include "map_defs.h"
-#include "../units.h"
+#include "../unit/unit_defs.h"
 #include "../gt/gametank.h"
 
 // choosing 17 here because 8x8, but have to add one cause of
@@ -98,7 +98,7 @@ void calculate_reachable_tiles(unsigned char map_id, Unit *target_unit, Unit *un
     unsigned char movement_range;
     unsigned char tiles_before;
     
-    movement_range = target_unit->unitStats.movementRange;
+    movement_range = target_unit->unitDef->unitStats.movementRange;
     if (movement_range > UNIT_MOVE_LIMIT) {
         movement_range = UNIT_MOVE_LIMIT;
     }
@@ -191,7 +191,7 @@ void calculate_unit_path_to_tile(vector_u8b destination){
 unsigned char is_unit_on_tile(vector_u8b tile_position, Unit *unit_array){
     unsigned char i;
     for(i = 0; i < MAX_UNIT_COUNT; ++i){
-        if(unit_array[i].unitJob == NULL){
+        if(unit_array[i].unitDef->unitJob == NULL){
             // unit is not real, skip
             continue;
         }

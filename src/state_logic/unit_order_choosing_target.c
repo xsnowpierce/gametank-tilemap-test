@@ -5,9 +5,9 @@
 #include "../cursor.h"
 #include "../map/map_sprite_animation.h"
 #include "game_state.h"
-#include "../vector.h"
 #include "unit_selected_flicker.h"
 #include "../gt/input.h"
+#include "../unit/unit_drawing.h"
 
 #define MAX_TARGET_COUNT    MAX_UNIT_COUNT // so we can theoretically target every unit on the map..  you never know..
 
@@ -31,7 +31,7 @@ static void private_create_targetting_parameters(enum TARGET_TYPE targetType, ve
     current_targettable_tile_count = 0;
 
     for (i = 0; i < MAX_UNIT_COUNT; ++i) {
-        if (unit_array[i].unitJob == NULL){
+        if (unit_array[i].unitDef->unitJob == NULL){
             continue;
         }
 
@@ -112,10 +112,9 @@ static void private_queue_draw(){
     draw_unit();
     draw_cursor_selecting();
 }
-
 #pragma code-name (pop)
 
-void create_targetting_parameters(enum TARGET_TYPE targetType, vector_u8b unit_position, unsigned char targetRange, enum GAME_STATE from_game_state){
+void create_targetting_parameters(enum TARGET_TYPE targetType, vector_u8b unit_position, unsigned char targetRange, unsigned char from_game_state){
     push_rom_bank();
     change_rom_bank(BANK_PROG0);
     private_create_targetting_parameters(targetType, unit_position, targetRange, from_game_state);
