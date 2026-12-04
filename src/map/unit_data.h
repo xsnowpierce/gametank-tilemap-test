@@ -9,7 +9,8 @@
 
 //                          STR     SPD     WIS     STA     MOVE_RANGE
 #define KNIGHT_STATISTICS { 10,     4,      2,      7,      5 }
-#define MAGE_STATISTICS   { 3,      6,      8,      5,      4 }
+#define PRIEST_STATISTICS   { 3,      6,      8,      5,      4 }
+#define WIZARD_STATISTICS   { 3,      6,      8,      5,      4 }
 
 
 

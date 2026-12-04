@@ -11,7 +11,7 @@
 #define UNIT_TEAM_BLUE 0
 
 enum UNIT_JOB {
-    NULL = 0, KNIGHT = 1, PRIEST = 2, VAMPIRE = 3
+    NULL = 0, KNIGHT = 1, PRIEST = 2, WIZARD = 3
 };
 
 typedef struct Unit {
