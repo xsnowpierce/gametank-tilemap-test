@@ -4,7 +4,6 @@
     "progbanks" : 1,
     "modules" : [
         "PERSIST",
-        "RANDOM",
         "BITTEXT",
         "DRAWQUEUE",
         "AUDIO_DEFAULT_FM_FIRMWARE",
